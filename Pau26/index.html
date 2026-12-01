@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Navidad en Pau · Escapada Familiar (5 Dic 2026)</title>
+  <title>Navidad en Pau 2026 · Guía Familiar (5 Diciembre)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Leaflet CSS & JS para el mapa gráfico interactivo -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,814 +13,663 @@
   <style>
     body {
       font-family: 'Outfit', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: #faf8f5;
+      color: #1e293b;
+      overflow-x: hidden;
     }
     .font-serif-title {
       font-family: 'Playfair Display', serif;
     }
-    .hero-bg {
-      background: linear-gradient(135deg, #0f2922 0%, #163d32 50%, #7f1d1d 100%);
+    /* Efecto nieve sutil en cabecera */
+    .snow-header {
+      background: radial-gradient(circle at top right, #991b1b 0%, #450a0a 45%, #064e3b 100%);
+      position: relative;
+      overflow: hidden;
     }
-    #map {
-      height: 460px;
-      width: 100%;
-      min-height: 400px;
-      border-radius: 1rem;
-      z-index: 10;
-      background-color: #e2e8f0;
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.35);
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
     }
-    .custom-marker {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      color: white;
-      font-weight: 800;
-      font-size: 14px;
-      border: 3px solid #ffffff;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
-      transition: transform 0.2s ease;
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); }
+      100% { transform: translateY(340px) rotate(360deg); }
     }
-    .custom-marker:hover {
-      transform: scale(1.15);
+    .view-panel {
+      display: none;
+      animation: fadeIn 0.3s ease-out;
+    }
+    .view-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-red-700 selection:text-white">
+<body class="antialiased selection:bg-red-700 selection:text-white pb-16">
 
-  <!-- HERO HEADER -->
-  <header class="hero-bg text-white relative overflow-hidden">
-    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 relative z-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-amber-300 text-xs font-semibold uppercase tracking-wider mb-4 border border-white/20">
-        ✨ Guía de Viaje · Sábado 5 de Diciembre de 2026
+  <!-- CABECERA NAVIDEÑA -->
+  <header class="snow-header text-white shadow-xl">
+    <!-- Copos decorativos CSS -->
+    <div class="snowflake text-xl" style="left: 8%; animation-duration: 9s; animation-delay: 0s;">❄</div>
+    <div class="snowflake text-sm" style="left: 22%; animation-duration: 12s; animation-delay: 2s;">✦</div>
+    <div class="snowflake text-2xl" style="left: 41%; animation-duration: 10s; animation-delay: 1s;">❄</div>
+    <div class="snowflake text-base" style="left: 65%; animation-duration: 11s; animation-delay: 3s;">❄</div>
+    <div class="snowflake text-lg" style="left: 84%; animation-duration: 8s; animation-delay: 0.5s;">✦</div>
+    <div class="snowflake text-xl" style="left: 93%; animation-duration: 13s; animation-delay: 2.5s;">❄</div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-8 relative z-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider mb-3">
+        🎄 Escapada Familiar · Sábado 5 de Diciembre de 2026
       </div>
-      <h1 class="font-serif-title text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4 leading-tight">
+      <h1 class="font-serif-title text-4xl sm:text-5xl font-bold tracking-tight mb-3">
         Navidad en <span class="text-amber-300">Pau</span> en Familia
       </h1>
-      <p class="text-slate-200 text-base sm:text-lg max-w-2xl mb-6 font-light">
-        Ruta de un día desde Zaragoza para 3 adultos y 2 niños (7 y 10 años). Mercados navideños, Pueblo de Papá Noel, funicular gratuito, gastronomía familiar y vistas a los Pirineos.
+      <p class="text-red-100/90 text-sm sm:text-base max-w-2xl font-light leading-relaxed">
+        Guía práctica de un día desde Zaragoza (3 adultos + 2 niños de 7 y 10 años). Selecciona cada pestaña para consultar los aparcamientos, el itinerario turístico, las webs oficiales en español y los mejores restaurantes.
       </p>
 
-      <!-- Enlaces Oficiales de Turismo de Pau -->
-      <div class="flex flex-wrap gap-2.5 mb-8">
-        <a href="https://www.tourismepau.com/a-voir-a-faire/pau-pole-culturel/grands-rendez-vous/noel-a-pau/" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition shadow-sm">
-          🎄 Programa Oficial Noël à Pau 2026 ↗
-        </a>
-        <a href="https://www.pau.fr/" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-bold transition">
-          🏛️ Ayuntamiento de Pau (pau.fr) ↗
-        </a>
-        <a href="https://www.tourismepau.com/" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-bold transition">
-          🗺️ Oficina de Turismo Pau Pyrénées ↗
-        </a>
+      <!-- Resumen rápido -->
+      <div class="flex flex-wrap gap-2.5 mt-5 text-xs font-semibold">
+        <span class="px-3 py-1.5 rounded-xl bg-black/25 border border-white/15 text-amber-200">🕒 11:00 – 19:30 h</span>
+        <span class="px-3 py-1.5 rounded-xl bg-black/25 border border-white/15 text-emerald-200">👟 ~3,2 km llano a pie</span>
+        <span class="px-3 py-1.5 rounded-xl bg-black/25 border border-white/15 text-rose-200">🚗 ~3 h desde Zaragoza (Somport)</span>
       </div>
+    </div>
 
-      <!-- Quick Info Pills -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl">
-        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3">
-          <div class="text-amber-300 text-xs uppercase font-semibold">🕒 Horario</div>
-          <div class="text-sm sm:text-base font-bold mt-0.5">11:00 – 19:30 h</div>
-        </div>
-        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3">
-          <div class="text-amber-300 text-xs uppercase font-semibold">👨‍👩‍👧‍👦 Grupo</div>
-          <div class="text-sm sm:text-base font-bold mt-0.5">3 Adultos · 2 Niños</div>
-        </div>
-        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3">
-          <div class="text-amber-300 text-xs uppercase font-semibold">👟 Recorrido a pie</div>
-          <div class="text-sm sm:text-base font-bold mt-0.5">~3,2 km (Llano)</div>
-        </div>
-        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3">
-          <div class="text-amber-300 text-xs uppercase font-semibold">🚗 Desde Zaragoza</div>
-          <div class="text-sm sm:text-base font-bold mt-0.5">~3 h por Somport</div>
-        </div>
+    <!-- NAVEGACIÓN POR PESTAÑAS / VISTAS CON COLORES DISTINTOS -->
+    <div class="bg-black/30 backdrop-blur-md border-t border-white/15 sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3">
+        <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2" aria-label="Vistas de la guía">
+          <!-- Tab 1: Parkings (Verde Abeto) -->
+          <button onclick="switchView('parkings')" id="tab-parkings"
+                  class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition shadow-sm bg-emerald-600 text-white ring-2 ring-amber-300">
+            <span>🚗</span>
+            <span>1. Parkings</span>
+          </button>
+
+          <!-- Tab 2: Ruta y Consejos Turísticos (Rojo Navidad) -->
+          <button onclick="switchView('turismo')" id="tab-turismo"
+                  class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white/10 text-white hover:bg-red-700/80">
+            <span>🎄</span>
+            <span>2. Ruta y Consejos</span>
+          </button>
+
+          <!-- Tab 3: Webs Oficiales en Español (Azul Invernal) -->
+          <button onclick="switchView('webs')" id="tab-webs"
+                  class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white/10 text-white hover:bg-sky-700/80">
+            <span>🌐</span>
+            <span>3. Webs en Español</span>
+          </button>
+
+          <!-- Tab 4: Restaurantes Google (Dorado / Ámbar Festivo) -->
+          <button onclick="switchView('restaurantes')" id="tab-restaurantes"
+                  class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white/10 text-white hover:bg-amber-600/80">
+            <span>🍽️</span>
+            <span>4. Restaurantes</span>
+          </button>
+        </nav>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 mt-8">
 
-    <!-- SECCIÓN 1: APARCAMIENTO -->
-    <section id="parking">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Paso 0 · Llegada en coche (~11:00 h)</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Dónde aparcar en Pau</h2>
-        </div>
-        <p class="text-sm text-slate-500">Elige tu parking base para recalcular el punto de inicio en el mapa</p>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-5">
-        <!-- Parking Bosquet -->
-        <div class="bg-white rounded-2xl p-6 border-2 border-emerald-600 shadow-sm relative flex flex-col justify-between">
+    <!-- ===================================================================== -->
+    <!-- VISTA 1: PARKINGS (TEMA VERDE ABETO NAVIDEÑO)                         -->
+    <!-- ===================================================================== -->
+    <section id="view-parkings" class="view-panel active">
+      <div class="rounded-3xl bg-gradient-to-br from-emerald-50 via-teal-50/70 to-emerald-100/60 border-2 border-emerald-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 mb-6 border-b border-emerald-200/80">
           <div>
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">
-                ⭐ Opción 1 · Recomendada
-              </span>
-              <span class="text-xs font-semibold text-slate-500">4 Cr Bosquet, 64000 Pau</span>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Parking Bosquet (Subterráneo)</h3>
-            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-              Situado en pleno corazón comercial, justo al lado de las casetas de las Allées d'Aragon. Durante la campaña navideña es <strong>gratuito los sábados de 11:00 a 00:00 h</strong>.
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-extrabold uppercase tracking-wider mb-2">
+              🌲 Vista 1 · Llegada en coche (~11:00 h)
+            </span>
+            <h2 class="font-serif-title text-3xl font-bold text-emerald-950">Dónde aparcar en Pau</h2>
+            <p class="text-sm text-emerald-800/80 mt-1">
+              Opciones recomendadas para dejar el coche todo el día y moverse a pie con los niños.
             </p>
           </div>
-          <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
-            <a href="https://www.google.com/maps/search/?api=1&query=Parking+Bosquet+Pau+France&query_place_id=ChIJVy5jkdpIVg0R6xdDxdccTj8" target="_blank" rel="noopener"
-               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
-              📍 Google Maps
-            </a>
-            <a href="https://www.pau.fr/les-parkings-souterrains-dans-pau" target="_blank" rel="noopener"
-               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
-              🌐 Web Oficial Parkings
-            </a>
-            <button onclick="setParkingOrigin('bosquet')" id="btn-park-bosquet"
-               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold transition">
-              ✅ Inicio activo
-            </button>
-          </div>
-        </div>
-
-        <!-- Parking Verdun -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">
-                Plan B · Gran capacidad
-              </span>
-              <span class="text-xs font-semibold text-slate-500">Rue Ambroise Bordelongue</span>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900 mb-2">Parking Verdun (Superficie)</h3>
-            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-              Casi 1.300 plazas al aire libre con acceso muy cómodo desde la entrada de Pau y tarifa reducida (~3 €/día). A 8-10 min a pie del Castillo o en bus urbano gratuito los sábados.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
-            <a href="https://www.google.com/maps/search/?api=1&query=Parking+Verdun+Pau+France&query_place_id=ChIJufOuOtRPVg0RCWMZuXrsQ7I" target="_blank" rel="noopener"
-               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
-              📍 Google Maps
-            </a>
-            <a href="https://www.pau.fr/stationner-dans-pau" target="_blank" rel="noopener"
-               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
-              🌐 Web Oficial Estacionamiento
-            </a>
-            <button onclick="setParkingOrigin('verdun')" id="btn-park-verdun"
-               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold transition">
-              🧭 Usar como inicio
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN 2: MAPA GRÁFICO INTERACTIVO Y PLANIFICADOR -->
-    <section id="mapa-interactivo" class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-red-700">Planificador Visual · Reorganiza tu día</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Mapa Gráfico del Itinerario</h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Usa los botones <strong>↑ / ↓</strong> en la lista para cambiar el orden si quieres improvisar. El mapa y el botón verde de ruta a pie en Google Maps se actualizan al instante.
-          </p>
-        </div>
-
-        <!-- Botones de presets y exportar ruta completa -->
-        <div class="flex flex-wrap gap-2">
-          <button onclick="applyPreset('recommended')" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-800 border border-red-200 text-xs font-bold transition">
-            ✨ Ruta Recomendada
-          </button>
-          <button onclick="applyPreset('kidsFirst')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition">
-            🎁 Primero Papá Noel / Castillo
-          </button>
-          <a id="gmaps-full-route" href="#" target="_blank" rel="noopener"
-             class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-sm">
-            🗺️ Abrir Ruta Completa en Google Maps ↗
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Zaragoza,Spain&destination=Parking+Bosquet,+4+Cr+Bosquet,+64000+Pau,+France&travelmode=driving" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-extrabold shadow-md transition shrink-0">
+            🧭 Ruta en coche Zaragoza → Pau ↗
           </a>
         </div>
-      </div>
 
-      <div class="grid lg:grid-cols-12 gap-6 items-start">
-        <!-- Mapa Leaflet + Esquema SVG respaldo -->
-        <div class="lg:col-span-7">
-          <div id="map" class="border border-slate-200 shadow-inner"></div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs text-slate-500 px-1">
-            <div class="flex items-center gap-4">
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span> Parking</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-700 inline-block"></span> Mercados / Navidad</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-600 inline-block"></span> Monumentos / Comida</span>
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Parking Bosquet -->
+          <article class="bg-white rounded-2xl p-6 border-2 border-emerald-500 shadow-md flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold">
+                  ⭐ Opción Principal · Subterráneo
+                </span>
+                <span class="text-xs font-bold text-emerald-700">A 1 min de los mercados</span>
+              </div>
+              <h3 class="text-2xl font-bold text-slate-900 mb-1">Parking Bosquet</h3>
+              <p class="text-xs font-semibold text-slate-500 mb-4">📍 4 Cours Bosquet, 64000 Pau, Francia</p>
+              <ul class="space-y-2.5 text-sm text-slate-700 mb-6 bg-emerald-50/70 p-4 rounded-xl border border-emerald-100">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-600 font-bold">🎁</span>
+                  <span><strong>Ventaja navideña:</strong> Durante la campaña de Navidad suele ser <strong>gratuito los sábados de 11:00 a 00:00 h</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-600 font-bold">🚶</span>
+                  <span>Sales directamente a las casetas navideñas de las Allées d'Aragon y Place d'Espagne.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-600 font-bold">🛡️</span>
+                  <span>Cubierto y resguardado del frío invernal al volver por la noche.</span>
+                </li>
+              </ul>
             </div>
-            <span id="route-summary-badge" class="font-semibold text-slate-700">8 paradas + coche · ~3,2 km a pie</span>
-          </div>
+            <div class="flex flex-wrap gap-2.5 pt-3 border-t border-slate-100">
+              <a href="https://www.google.com/maps/search/?api=1&query=Parking+Bosquet+Pau+France&query_place_id=ChIJVy5jkdpIVg0R6xdDxdccTj8" target="_blank" rel="noopener"
+                 class="flex-1 text-center px-4 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition shadow-xs">
+                📍 Abrir en Google Maps ↗
+              </a>
+              <a href="https://www.pau.fr/les-parkings-souterrains-dans-pau" target="_blank" rel="noopener"
+                 class="px-4 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold transition">
+                🌐 Info Tarifas
+              </a>
+            </div>
+          </article>
+
+          <!-- Parking Verdun -->
+          <article class="bg-white rounded-2xl p-6 border border-emerald-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-extrabold">
+                  🅿️ Plan B · Superficie (1.300 plazas)
+                </span>
+                <span class="text-xs font-bold text-slate-500">A 8 min del Castillo</span>
+              </div>
+              <h3 class="text-2xl font-bold text-slate-900 mb-1">Parking Verdun</h3>
+              <p class="text-xs font-semibold text-slate-500 mb-4">📍 Rue Ambroise Bordelongue, 64000 Pau, Francia</p>
+              <ul class="space-y-2.5 text-sm text-slate-700 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-600 font-bold">💶</span>
+                  <span><strong>Muy económico:</strong> Tarifa plana reducida de unos <strong>3 € por todo el día</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-600 font-bold">🚘</span>
+                  <span>Acceso muy fácil sin callejear por el centro y plazas muy amplias.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-600 font-bold">🚌</span>
+                  <span>Conectado con el centro mediante los autobuses urbanos (<strong>gratuitos los sábados</strong>).</span>
+                </li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap gap-2.5 pt-3 border-t border-slate-100">
+              <a href="https://www.google.com/maps/search/?api=1&query=Parking+Verdun+Pau+France&query_place_id=ChIJufOuOtRPVg0RCWMZuXrsQ7I" target="_blank" rel="noopener"
+                 class="flex-1 text-center px-4 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition shadow-xs">
+                📍 Abrir en Google Maps ↗
+              </a>
+              <a href="https://www.pau.fr/stationner-dans-pau" target="_blank" rel="noopener"
+                 class="px-4 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold transition">
+                🌐 Info Tarifas
+              </a>
+            </div>
+          </article>
         </div>
 
-        <!-- Lista interactiva reordenable -->
-        <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
-          <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Orden de visitas (Interactivo)</span>
-            <span class="text-[11px] text-slate-500">Pulsa ↑ ↓ para alterar el orden</span>
-          </div>
-          <div id="sortable-stops" class="space-y-2 max-h-[410px] overflow-y-auto pr-1">
-            <!-- Rellenado dinámicamente con JS -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN 3: GUÍA DETALLADA PASO A PASO -->
-    <section id="guia-detallada">
-      <div class="mb-6">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Cronograma · Sábado 5 de Diciembre</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Itinerario Detallado, Google Maps y Webs Oficiales</h2>
-        <p class="text-sm text-slate-600 mt-1">Cada parada incluye enlace directo a su ubicación en Google Maps y a su página web oficial.</p>
-      </div>
-
-      <div id="detailed-cards" class="grid md:grid-cols-2 gap-6">
-        <!-- Rellenado dinámicamente -->
-      </div>
-    </section>
-
-    <!-- SECCIÓN 4: RESTAURANTES MEJOR VALORADOS PARA FAMILIAS -->
-    <section id="restaurantes-familia" class="bg-amber-50/70 rounded-3xl p-6 sm:p-8 border border-amber-200/80">
-      <div class="mb-6">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Gastronomía a pie · Entorno de los Mercados</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Restaurantes Mejor Valorados para Familias con Niños</h2>
-        <p class="text-sm text-slate-600 mt-1">
-          Todos situados a menos de <strong>3–5 minutos caminando</strong> de Place Clemenceau, Place Royale o el Castillo. <em>Consejo: los sábados de Navidad conviene reservar mesa para 5 personas (turnos de comida en Francia: 12:00 – 13:30 h).</em>
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- 1. Ô Petit Pau -->
-        <div class="bg-white rounded-2xl p-5 border border-amber-200/70 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">⭐ 4,6/5 · 2.000+ reseñas</span>
-              <span class="text-xs text-slate-500">En Place Clemenceau</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-1">Ô Petit Pau</h3>
-            <p class="text-xs text-slate-500 mb-3">2 Pl. Georges Clemenceau · Sábado 12:00–13:30 h</p>
-            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-              Justo en la misma plaza de los mercados navideños. Cocina francesa casera, carnes a la brasa, tablas y postres generosos con trato muy cercano a familias.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
-            <a href="https://www.google.com/maps/search/?api=1&query=O+Petit+Pau+France&query_place_id=ChIJBZ7Wt9ZIVg0RpOMAzNoZcoE" target="_blank" rel="noopener"
-               class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-red-700 text-white text-xs font-bold transition">
-              📍 Google Maps
-            </a>
-            <a href="https://opetitpau.fr/" target="_blank" rel="noopener"
-               class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-              🌐 Web Oficial
-            </a>
-          </div>
-        </div>
-
-        <!-- 2. Crêperie Tandem -->
-        <div class="bg-white rounded-2xl p-5 border border-amber-200/70 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">⭐ 4,7/5 · Acierto seguro niños</span>
-              <span class="text-xs text-slate-500">A 3 min de Place Royale</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-1">Crêperie Tandem</h3>
-            <p class="text-xs text-slate-500 mb-3">6 Rue Jeanne d'Albret · Sábado 12:00–13:30 h</p>
-            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-              Una de las creperías mejor valoradas de Pau. Galettes saladas de trigo sarraceno (jamón, queso, huevo) y crêpes dulces artesanales que encantan a niños de 7 y 10 años.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
-            <a href="https://www.google.com/maps/search/?api=1&query=Creperie+Tandem+Pau+France&query_place_id=ChIJ_ThPl3JJVg0R3_K1PRSAwP8" target="_blank" rel="noopener"
-               class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-red-700 text-white text-xs font-bold transition">
-              📍 Google Maps
-            </a>
-          </div>
-        </div>
-
-        <!-- 3. Crêperie du Château -->
-        <div class="bg-white rounded-2xl p-5 border border-amber-200/70 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">⭐ 4,3/5 · Horario continuo</span>
-              <span class="text-xs text-slate-500">Junto al Castillo</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-1">Crêperie du Château</h3>
-            <p class="text-xs text-slate-500 mb-3">6 Rue du Château · Sábado 11:45–22:30 h</p>
-            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-              Gran ventaja si se os hace tarde: <strong>no cierra a mediodía los sábados</strong> (abre de 11:45 a 22:30 h). Ideal para galettes, crêpes o merienda caliente junto al Castillo.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
-            <a href="https://www.google.com/maps/search/?api=1&query=Creperie+du+Chateau+Pau+France&query_place_id=ChIJp_ErqtRIVg0R5vPVYD9DlBs" target="_blank" rel="noopener"
-               class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-red-700 text-white text-xs font-bold transition">
-              📍 Google Maps
-            </a>
-          </div>
-        </div>
-
-        <!-- 4. Le Cocoon -->
-        <div class="bg-white rounded-2xl p-5 border border-amber-200/70 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">⭐ 4,7/5 · Ambiente acogedor</span>
-              <span class="text-xs text-slate-500">Entre Clemenceau y Halles</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-1">Le Cocoon</h3>
-            <p class="text-xs text-slate-500 mb-3">9 Rue de Foix · Sábado 12:00–14:00 h</p>
-            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-              Restaurante muy cuidado y cálido a un paso de las calles peatonales comerciales, con platos caseros de temporada y postres deliciosos.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
-            <a href="https://www.google.com/maps/search/?api=1&query=Le+Cocoon+Pau+France&query_place_id=ChIJp85sEMBJVg0RqAlweDSpkw0" target="_blank" rel="noopener"
-               class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-red-700 text-white text-xs font-bold transition">
-              📍 Google Maps
-            </a>
-          </div>
-        </div>
-
-        <!-- 5. Brasserie Royale -->
-        <div class="bg-white rounded-2xl p-5 border border-amber-200/70 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">⭐ 4,2/5 · Brasserie clásica</span>
-              <span class="text-xs text-slate-500">En Place Royale</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-1">Brasserie Royale</h3>
-            <p class="text-xs text-slate-500 mb-3">5 Pl. Royale · Sábado 12:00–14:00 h</p>
-            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-              Ubicación inmejorable en la misma Place Royale frente al Pueblo de Papá Noel. Cocina tradicional francesa tipo brasserie, cómoda para grupos familiares.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
-            <a href="https://www.google.com/maps/search/?api=1&query=Brasserie+Royale+Pau+France&query_place_id=ChIJGRF2FdRIVg0R7yeYzxaGgZY" target="_blank" rel="noopener"
-               class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-red-700 text-white text-xs font-bold transition">
-              📍 Google Maps
-            </a>
-            <a href="http://www.brasserie-royale.com/" target="_blank" rel="noopener"
-               class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-              🌐 Web Oficial
-            </a>
-          </div>
-        </div>
-
-        <!-- 6. Les Halles de Pau -->
-        <div class="bg-white rounded-2xl p-5 border border-amber-200/70 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold">⭐ 4,5/5 · Sin reserva / Cubierto</span>
-              <span class="text-xs text-slate-500">A 4 min de Clemenceau</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-1">Les Halles de Pau (Mercado)</h3>
-            <p class="text-xs text-slate-500 mb-3">8 Rue Carnot · Sábado 07:00–15:00 h</p>
-            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-              La opción más flexible si vais sin reserva: mercado gastronómico cubierto donde cada miembro de la familia elige su puesto (hamburguesas, tapas, quesos, crepes) y coméis juntos en mesas interiores.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
-            <a href="https://www.google.com/maps/search/?api=1&query=Halles+de+Pau+France&query_place_id=ChIJ6bbz_nxJVg0RyMZhS8wQDPM" target="_blank" rel="noopener"
-               class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-red-700 text-white text-xs font-bold transition">
-              📍 Google Maps
-            </a>
-            <a href="http://www.hallesdepau.fr/" target="_blank" rel="noopener"
-               class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-              🌐 Web Oficial
-            </a>
+        <!-- Consejo carretera Zaragoza - Pau -->
+        <div class="mt-6 bg-emerald-900 text-emerald-50 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="text-xs sm:text-sm leading-relaxed">
+            <strong class="text-amber-300 block mb-1">🏔️ Consejo para el viaje en coche desde Zaragoza:</strong>
+            Ida por Huesca, Jaca y el <strong>Túnel de Somport</strong> (N-330 / N-134, ~235 km, unas 3 horas). Al ser diciembre, recordad llevar cadenas o neumáticos de invierno en el maletero y revisar la DGT antes de salir.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONSEJOS PRÁCTICOS PARA EL VIAJE DESDE ZARAGOZA -->
-    <section class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-md">
-      <h2 class="text-xl sm:text-2xl font-bold mb-4 text-amber-300">
-        ℹ️ Consejos prácticos para la excursión desde Zaragoza
-      </h2>
-      <div class="grid sm:grid-cols-3 gap-6 text-sm text-slate-200">
-        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
-          <h3 class="font-bold text-white mb-1.5">🏔️ Cruce de los Pirineos</h3>
-          <p class="text-xs sm:text-sm leading-relaxed text-slate-300">
-            La ruta habitual desde Zaragoza es por Huesca, Jaca y el <strong>Túnel de Somport</strong> (N-330 / N-134). Al ser diciembre, revisad el estado de la carretera en la DGT y llevad cadenas o neumáticos de invierno en el maletero.
+    <!-- ===================================================================== -->
+    <!-- VISTA 2: RUTA Y CONSEJOS TURÍSTICOS (TEMA ROJO NAVIDAD)                -->
+    <!-- ===================================================================== -->
+    <section id="view-turismo" class="view-panel">
+      <div class="rounded-3xl bg-gradient-to-br from-red-50 via-rose-50/70 to-red-100/50 border-2 border-red-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-red-200/80">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-red-700 text-white text-xs font-extrabold uppercase tracking-wider mb-2">
+              🎅 Vista 2 · Cronograma Sábado 5 de Diciembre
+            </span>
+            <h2 class="font-serif-title text-3xl font-bold text-red-950">Ruta Navideña y Consejos Turísticos</h2>
+            <p class="text-sm text-red-900/80 mt-1">
+              Orden lógico circular de ~3,2 km a pie para disfrutar con niños de 7 y 10 años sin cansarse.
+            </p>
+          </div>
+          <!-- Enlace directo a Google Maps con TODAS las paradas ya cargadas -->
+          <a href="https://www.google.com/maps/dir/?api=1&origin=43.2974,-0.3666&destination=43.2974,-0.3666&waypoints=43.2983,-0.3679|43.2953,-0.3703|43.2943,-0.3702|43.2932,-0.3719|43.2927,-0.3709|43.2947,-0.3752|43.2935,-0.3711&travelmode=walking" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold shadow-md transition shrink-0">
+            🗺️ Abrir Ruta Completa a Pie en Google Maps ↗
+          </a>
+        </div>
+
+        <!-- Consejos clave para familias -->
+        <div class="grid sm:grid-cols-3 gap-4 mb-8">
+          <div class="bg-white/90 rounded-2xl p-4 border border-red-200">
+            <div class="text-red-700 font-extrabold text-xs uppercase mb-1">⏰ Horarios Clave</div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Los mercados abren a las <strong>11:00 h</strong> y cierran a las <strong>22:00 h</strong> (Place d'Espagne hasta las 19:00 h). Papá Noel recibe de <strong>15:00 a 19:00 h</strong>.
+            </p>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-4 border border-red-200">
+            <div class="text-red-700 font-extrabold text-xs uppercase mb-1">✨ Show de Luces (Novedad 2026)</div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              El gran árbol de Navidad en Place Royale ofrece un espectáculo luminoso de 3 minutos a las <strong>18:00 h, 19:00 h y 20:00 h</strong>. ¡Imprescindible antes de volver!
+            </p>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-4 border border-red-200">
+            <div class="text-red-700 font-extrabold text-xs uppercase mb-1">🚋 Todo Gratis los Sábados</div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Tanto el <strong>Funicular histórico</strong> como los autobuses urbanos de Pau son <strong>gratuitos</strong> todo el sábado por si los peques quieren descansar.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tarjetas cronológicas con enlace a Google Maps -->
+        <div class="space-y-4">
+          <!-- Parada 1 -->
+          <div class="bg-white rounded-2xl p-5 border border-red-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-red-700 text-white text-xs font-extrabold">11:15 h · Parada 1</span>
+                <span class="text-xs font-bold text-red-700">Mercado de Creadores y Artesanía</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Place d'Espagne y Allées d'Aragon</h3>
+              <p class="text-sm text-slate-600">Justo al salir del Parking Bosquet. Casetas de artesanía local, regalos navideños y primeros dulces calientes (abierto de 11:00 a 19:00 h).</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Place+d%27Espagne+Pau+France&query_place_id=ChIJO-8GatBIVg0RgAmWa04W16I" target="_blank" rel="noopener"
+               class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold transition text-center shrink-0">
+              📍 Ver en Maps ↗
+            </a>
+          </div>
+
+          <!-- Parada 2 -->
+          <div class="bg-white rounded-2xl p-5 border border-red-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-red-700 text-white text-xs font-extrabold">11:45 h · Parada 2</span>
+                <span class="text-xs font-bold text-red-700">Corazón de los Chalets Navideños</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Place Georges Clemenceau</h3>
+              <p class="text-sm text-slate-600">El centro neurálgico de la Navidad en Pau, lleno de chalets de madera con <em>crêpes</em>, gofres, <em>tartiflette</em>, castañas asadas y música festiva.</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Place+Georges+Clemenceau+Pau+France&query_place_id=ChIJE2FNOtFIVg0RrQ-Kkew-EHQ" target="_blank" rel="noopener"
+               class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold transition text-center shrink-0">
+              📍 Ver en Maps ↗
+            </a>
+          </div>
+
+          <!-- Parada 3 -->
+          <div class="bg-white rounded-2xl p-5 border border-red-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-red-700 text-white text-xs font-extrabold">12:15 h · Parada 3</span>
+                <span class="text-xs font-bold text-red-700">Vistas 360° de los Pirineos</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Gran Noria en Square George V</h3>
+              <p class="text-sm text-slate-600">Pegada a Clemenceau (~4 €/persona). Subir a mediodía con luz natural regala vistas espectaculares de los tejados de Pau y los Pirineos nevados.</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Square+George+V+Pau+France&query_place_id=ChIJFah8moJJVg0RwE_oGsTcSkc" target="_blank" rel="noopener"
+               class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold transition text-center shrink-0">
+              📍 Ver en Maps ↗
+            </a>
+          </div>
+
+          <!-- Parada 4 -->
+          <div class="bg-white rounded-2xl p-5 border border-red-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-red-700 text-white text-xs font-extrabold">14:30 h · Parada 4</span>
+                <span class="text-xs font-bold text-red-700">Paseo Panorámico + Aventura Niños</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Boulevard des Pyrénées y Funicular Gratuito</h3>
+              <p class="text-sm text-slate-600">Tras comer, paseo por este balcón monumental con mesas para identificar picos y viaje gratuito de ida y vuelta en los vagones de 1908 del Funicular.</p>
+            </div>
+            <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
+              <a href="https://www.google.com/maps/search/?api=1&query=Boulevard+des+Pyrenees+Pau+France&query_place_id=ChIJUWSr6tZIVg0RFGQl_V7fty0" target="_blank" rel="noopener"
+                 class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold transition text-center">
+                📍 Bulevar Maps ↗
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Funiculaire+Pau+France&query_place_id=ChIJdYUEfdZIVg0R1XyhHhTyS98" target="_blank" rel="noopener"
+                 class="px-4 py-2 rounded-xl bg-red-100 hover:bg-red-200 text-red-900 text-xs font-extrabold transition text-center">
+                🚋 Funicular Maps ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Parada 5 -->
+          <div class="bg-white rounded-2xl p-5 border border-red-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-red-700 text-white text-xs font-extrabold">15:20 h · Parada 5</span>
+                <span class="text-xs font-bold text-red-700">Historia + Atracción Navideña</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Castillo de Pau y Carrusel-Abeto Gigante</h3>
+              <p class="text-sm text-slate-600">Visita libre al patio renacentista y jardines del castillo donde nació Enrique IV, y subida al carrusel en forma de abeto gigante justo al lado.</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Chateau+de+Pau+France&query_place_id=ChIJ_x7OrdRIVg0RWhAkxbsAh60" target="_blank" rel="noopener"
+               class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold transition text-center shrink-0">
+              📍 Ver en Maps ↗
+            </a>
+          </div>
+
+          <!-- Parada 6 -->
+          <div class="bg-white rounded-2xl p-5 border-2 border-red-500 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-slate-950 text-xs font-extrabold">16:30 – 19:15 h · Plato Fuerte</span>
+                <span class="text-xs font-bold text-red-700">Entrada Gratuita</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Place Royale · Pueblo de Papá Noel y Espectáculo de Luces</h3>
+              <p class="text-sm text-slate-600">Visita a Papá Noel (de 15:00 a 19:00 h), bosque encantado, burbujas mágicas, mini tirolina y tren infantil. Broche final viendo el show de luces del abeto a las <strong>18:00 o 19:00 h</strong>.</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Place+Royale+Pau+France&query_place_id=ChIJnZayF9RIVg0RQa991qCSpPg" target="_blank" rel="noopener"
+               class="px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold transition text-center shrink-0">
+              📍 Ver en Maps ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 3: WEBS DE INFORMACIÓN TURÍSTICA EN ESPAÑOL (TEMA AZUL INVERNAL)-->
+    <!-- ===================================================================== -->
+    <section id="view-webs" class="view-panel">
+      <div class="rounded-3xl bg-gradient-to-br from-sky-50 via-blue-50/70 to-indigo-100/50 border-2 border-sky-200 p-6 sm:p-8 shadow-sm">
+        <div class="pb-6 mb-6 border-b border-sky-200/80">
+          <span class="inline-block px-3 py-1 rounded-full bg-sky-700 text-white text-xs font-extrabold uppercase tracking-wider mb-2">
+            ❄️ Vista 3 · Portales Oficiales en Español
+          </span>
+          <h2 class="font-serif-title text-3xl font-bold text-sky-950">Webs de Información Turística en Español</h2>
+          <p class="text-sm text-sky-900/80 mt-1">
+            Enlaces directos a las versiones en castellano de las oficinas de turismo de Pau, Béarn Pirineos y Francia para consultar eventos, mapas descargables y estado de carreteras.
           </p>
         </div>
-        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
-          <h3 class="font-bold text-white mb-1.5">✨ Horarios Clave de Navidad</h3>
-          <p class="text-xs sm:text-sm leading-relaxed text-slate-300">
-            Los mercados abren a las <strong>11:00 h</strong> y cierran a las <strong>22:00 h</strong> los sábados (Place d'Espagne hasta las 19:00 h). Papá Noel recibe en Place Royale de <strong>15:00 a 19:00 h</strong>, y el show de luces del abeto es a las <strong>18:00, 19:00 y 20:00 h</strong>.
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- Web 1 -->
+          <article class="bg-white rounded-2xl p-6 border border-sky-200 shadow-xs flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-md bg-sky-100 text-sky-900 text-xs font-extrabold mb-3">
+                🏛️ Oficina de Turismo Oficial
+              </span>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">Pau Pyrénées Tourisme (En Español)</h3>
+              <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                Portal oficial de turismo de la ciudad de Pau en español. Incluye agenda de eventos navideños, qué ver en familia, folletos en PDF y horarios de visitas guiadas.
+              </p>
+            </div>
+            <a href="https://www.tourismepau.com/es/" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold transition">
+              🌐 Visitar tourismepau.com/es ↗
+            </a>
+          </article>
+
+          <!-- Web 2 -->
+          <article class="bg-white rounded-2xl p-6 border border-sky-200 shadow-xs flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-md bg-sky-100 text-sky-900 text-xs font-extrabold mb-3">
+                🎄 Especial Navidad Oficial
+              </span>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">Navidad en Pau (Noël à Pau)</h3>
+              <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                Página específica dedicada a las animaciones de Navidad en Pau: horarios del Pueblo de Papá Noel, espectáculos luminosos, mercados y actividades infantiles.
+              </p>
+            </div>
+            <a href="https://www.tourismepau.com/es/ver-hacer/pau-polo-cultural/grandes-citas/navidad-en-pau/" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold transition">
+              🎄 Ver Programa Navidad en Español ↗
+            </a>
+          </article>
+
+          <!-- Web 3 -->
+          <article class="bg-white rounded-2xl p-6 border border-sky-200 shadow-xs flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-md bg-sky-100 text-sky-900 text-xs font-extrabold mb-3">
+                🏰 Patrimonio Nacional
+              </span>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">Museo Nacional del Castillo de Pau</h3>
+              <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                Web oficial del Château de Pau con información en español sobre la historia del rey Enrique IV, acceso gratuito a los jardines y tarifas de las salas interiores.
+              </p>
+            </div>
+            <a href="https://chateau-pau.fr/es" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold transition">
+              🏰 Visitar chateau-pau.fr/es ↗
+            </a>
+          </article>
+
+          <!-- Web 4 -->
+          <article class="bg-white rounded-2xl p-6 border border-sky-200 shadow-xs flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-md bg-sky-100 text-sky-900 text-xs font-extrabold mb-3">
+                🏔️ Región Pirineos Atlánticos
+              </span>
+              <h3 class="text-xl font-bold text-slate-900 mb-2">Turismo Béarn Pyrénées (En Español)</h3>
+              <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                Guía regional del departamento de Pirineos Atlánticos en castellano: ideas para familias, gastronomía local del Béarn y rutas por el entorno pirenaico.
+              </p>
+            </div>
+            <a href="https://www.tourisme64.com/es/" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold transition">
+              🏔️ Visitar tourisme64.com/es ↗
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 4: RESTAURANTES RECOMENDADOS POR GOOGLE (TEMA DORADO NAVIDEÑO)  -->
+    <!-- ===================================================================== -->
+    <section id="view-restaurantes" class="view-panel">
+      <div class="rounded-3xl bg-gradient-to-br from-amber-50 via-yellow-50/70 to-orange-100/50 border-2 border-amber-300 p-6 sm:p-8 shadow-sm">
+        <div class="pb-6 mb-6 border-b border-amber-200/80">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-extrabold uppercase tracking-wider mb-2">
+            ⭐ Vista 4 · Selección Gastronómica Familiar
+          </span>
+          <h2 class="font-serif-title text-3xl font-bold text-amber-950">Restaurantes Mejor Valorados en Google</h2>
+          <p class="text-sm text-amber-900/85 mt-1">
+            Todos situados a menos de <strong>3–5 minutos caminando</strong> de los mercados navideños. <em>Importante: en Francia se come entre las 12:00 y las 13:30 h; al ser 5 personas en sábado navideño, conviene reservar mesa.</em>
           </p>
         </div>
-        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
-          <h3 class="font-bold text-white mb-1.5">🚋 Transporte Gratuito</h3>
-          <p class="text-xs sm:text-sm leading-relaxed text-slate-300">
-            Tanto el <strong>Funicular de Pau</strong> como los autobuses urbanos de la red Idelis son <strong>totalmente gratuitos los sábados</strong>, algo muy cómodo si los niños se cansan al final de la tarde.
-          </p>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- 1. Ô Petit Pau -->
+          <article class="bg-white rounded-2xl p-5 border-2 border-amber-400 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-950 text-xs font-extrabold">⭐ 4,6/5 · +2.000 reseñas</span>
+                <span class="text-xs font-bold text-amber-700">En Clemenceau</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-1">Ô Petit Pau</h3>
+              <p class="text-xs text-slate-500 mb-3">📍 2 Pl. Georges Clemenceau · Sáb 12:00–13:30 h</p>
+              <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                En la misma plaza de los mercados navideños. Cocina francesa casera, carnes a la brasa, platos generosos y trato muy amable con niños.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+              <a href="https://www.google.com/maps/search/?api=1&query=O+Petit+Pau+France&query_place_id=ChIJBZ7Wt9ZIVg0RpOMAzNoZcoE" target="_blank" rel="noopener"
+                 class="flex-1 text-center px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">
+                📍 Google Maps ↗
+              </a>
+              <a href="https://opetitpau.fr/" target="_blank" rel="noopener"
+                 class="px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 text-xs font-bold transition">
+                🌐 Web
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Crêperie Tandem -->
+          <article class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-950 text-xs font-extrabold">⭐ 4,7/5 · Top Niños</span>
+                <span class="text-xs font-bold text-amber-700">A 3 min de Place Royale</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-1">Crêperie Tandem</h3>
+              <p class="text-xs text-slate-500 mb-3">📍 6 Rue Jeanne d'Albret · Sáb 12:00–13:30 h</p>
+              <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                La crepería mejor valorada de Pau. <em>Galettes</em> saladas de trigo sarraceno (jamón, queso, huevo) y <em>crêpes</em> dulces artesanales que encantan a los peques.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+              <a href="https://www.google.com/maps/search/?api=1&query=Creperie+Tandem+Pau+France&query_place_id=ChIJ_ThPl3JJVg0R3_K1PRSAwP8" target="_blank" rel="noopener"
+                 class="flex-1 text-center px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">
+                📍 Google Maps ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Crêperie du Château -->
+          <article class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-950 text-xs font-extrabold">⭐ 4,3/5 · Horario Continuo</span>
+                <span class="text-xs font-bold text-amber-700">Junto al Castillo</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-1">Crêperie du Château</h3>
+              <p class="text-xs text-slate-500 mb-3">📍 6 Rue du Château · Sáb 11:45–22:30 h</p>
+              <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                <strong>No cierra a mediodía los sábados</strong> (abre continuo de 11:45 a 22:30 h). Salvavidas perfecto si se os hace tarde para comer o para merendar crepes calientes.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+              <a href="https://www.google.com/maps/search/?api=1&query=Creperie+du+Chateau+Pau+France&query_place_id=ChIJp_ErqtRIVg0R5vPVYD9DlBs" target="_blank" rel="noopener"
+                 class="flex-1 text-center px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">
+                📍 Google Maps ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. Le Cocoon -->
+          <article class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-950 text-xs font-extrabold">⭐ 4,7/5 · Muy Acogedor</span>
+                <span class="text-xs font-bold text-amber-700">Zona Peatonal</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-1">Le Cocoon</h3>
+              <p class="text-xs text-slate-500 mb-3">📍 9 Rue de Foix · Sáb 12:00–14:00 h</p>
+              <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                Local cálido y muy bien valorado entre Clemenceau y Les Halles, con cocina casera de temporada y postres deliciosos.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+              <a href="https://www.google.com/maps/search/?api=1&query=Le+Cocoon+Pau+France&query_place_id=ChIJp85sEMBJVg0RqAlweDSpkw0" target="_blank" rel="noopener"
+                 class="flex-1 text-center px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">
+                📍 Google Maps ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. Brasserie Royale -->
+          <article class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-950 text-xs font-extrabold">⭐ 4,2/5 · Brasserie Clásica</span>
+                <span class="text-xs font-bold text-amber-700">En Place Royale</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-1">Brasserie Royale</h3>
+              <p class="text-xs text-slate-500 mb-3">📍 5 Pl. Royale · Sáb 12:00–14:00 h</p>
+              <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                Ubicación privilegiada frente al Pueblo de Papá Noel. Cocina tradicional francesa amplia y cómoda para grupos familiares.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+              <a href="https://www.google.com/maps/search/?api=1&query=Brasserie+Royale+Pau+France&query_place_id=ChIJGRF2FdRIVg0R7yeYzxaGgZY" target="_blank" rel="noopener"
+                 class="flex-1 text-center px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">
+                📍 Google Maps ↗
+              </a>
+              <a href="http://www.brasserie-royale.com/" target="_blank" rel="noopener"
+                 class="px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 text-xs font-bold transition">
+                🌐 Web
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. Les Halles de Pau -->
+          <article class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-extrabold">⭐ 4,5/5 · Sin Reserva</span>
+                <span class="text-xs font-bold text-amber-700">Mercado Cubierto</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 mb-1">Les Halles de Pau</h3>
+              <p class="text-xs text-slate-500 mb-3">📍 8 Rue Carnot · Sáb 07:00–15:00 h</p>
+              <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                Opción ideal si vais sin reserva: mercado gastronómico cubierto con varios puestos (hamburguesas, tapas, quesos, crepes) y mesas comunes interiores.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+              <a href="https://www.google.com/maps/search/?api=1&query=Halles+de+Pau+France&query_place_id=ChIJ6bbz_nxJVg0RyMZhS8wQDPM" target="_blank" rel="noopener"
+                 class="flex-1 text-center px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition">
+                📍 Google Maps ↗
+              </a>
+              <a href="http://www.hallesdepau.fr/" target="_blank" rel="noopener"
+                 class="px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 text-xs font-bold transition">
+                🌐 Web
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-6 mt-12 text-center text-xs text-slate-500">
-    <p>Itinerario diseñado para escapada familiar Zaragoza → Pau · Sábado 5 de diciembre de 2026.</p>
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-10 text-center text-xs text-slate-500">
+    <p>🎄 Guía Navideña Familiar Zaragoza → Pau · Sábado 5 de diciembre de 2026.</p>
   </footer>
 
   <script>
-    const PARKINGS = {
-      bosquet: {
-        id: 'parking-bosquet',
-        name: 'Parking Bosquet',
-        time: '11:00 h',
-        category: 'parking',
-        lat: 43.2974,
-        lng: -0.3666,
-        address: '4 Cr Bosquet, 64000 Pau',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Parking+Bosquet+Pau+France&query_place_id=ChIJVy5jkdpIVg0R6xdDxdccTj8',
-        officialUrl: 'https://www.pau.fr/les-parkings-souterrains-dans-pau',
-        badge: 'Aparcamiento'
-      },
-      verdun: {
-        id: 'parking-verdun',
-        name: 'Parking Verdun',
-        time: '11:00 h',
-        category: 'parking',
-        lat: 43.2978,
-        lng: -0.3792,
-        address: 'Rue Ambroise Bordelongue, 64000 Pau',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Parking+Verdun+Pau+France&query_place_id=ChIJufOuOtRPVg0RCWMZuXrsQ7I',
-        officialUrl: 'https://www.pau.fr/stationner-dans-pau',
-        badge: 'Aparcamiento'
-      }
+    const TAB_STYLES = {
+      parkings: 'bg-emerald-600 text-white ring-2 ring-amber-300 font-extrabold',
+      turismo: 'bg-red-700 text-white ring-2 ring-amber-300 font-extrabold',
+      webs: 'bg-sky-700 text-white ring-2 ring-amber-300 font-extrabold',
+      restaurantes: 'bg-amber-600 text-white ring-2 ring-white font-extrabold'
     };
 
-    const ALL_STOPS = [
-      {
-        id: 'place-espagne',
-        name: "Place d'Espagne",
-        time: '11:15 h',
-        category: 'market',
-        lat: 43.2983,
-        lng: -0.3679,
-        address: "Place d'Espagne, 64000 Pau",
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Place+d%27Espagne+Pau+France&query_place_id=ChIJO-8GatBIVg0RgAmWa04W16I',
-        officialUrl: 'https://www.pau.fr/actualites/les-marches-de-noel-ouvrent-vendredi-28-novembre',
-        badge: 'Mercado Navideño',
-        highlights: ['Abierto de 11:00 a 19:00 h', 'Creadores locales y artesanía', 'Conexión directa con casetas de Allées d'Aragon'],
-        desc: 'Primer contacto con el ambiente navideño nada más salir del parking: puestos de artesanía local, regalos originales y primeras delicias dulces.'
-      },
-      {
-        id: 'place-clemenceau',
-        name: 'Place Georges Clemenceau',
-        time: '11:45 h',
-        category: 'market',
-        lat: 43.2953,
-        lng: -0.3703,
-        address: 'Place Georges Clemenceau, 64000 Pau',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Place+Georges+Clemenceau+Pau+France&query_place_id=ChIJE2FNOtFIVg0RrQ-Kkew-EHQ',
-        officialUrl: 'https://www.tourismepau.com/a-voir-a-faire/pau-pole-culturel/grands-rendez-vous/noel-a-pau/',
-        badge: 'Corazón Navideño',
-        highlights: ['Chalets de madera tradicionales (11:00 a 22:00 h)', 'Crêpes, gofres, tartiflette y castañas', 'Ambiente festivo y música'],
-        desc: 'La plaza principal de Pau rodeada de casetas de madera navideñas. Ideal para picar algo caliente o comprar recuerdos.'
-      },
-      {
-        id: 'square-george-v',
-        name: 'Square George V (Gran Noria)',
-        time: '12:15 h',
-        category: 'market',
-        lat: 43.2943,
-        lng: -0.3702,
-        address: '1 Pl. Georges Clemenceau, 64000 Pau',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Square+George+V+Pau+France&query_place_id=ChIJFah8moJJVg0RwE_oGsTcSkc',
-        officialUrl: 'https://www.tourismepau.com/a-voir-a-faire/pau-pole-culturel/grands-rendez-vous/noel-a-pau/',
-        badge: 'Atracción · Vistas 360°',
-        highlights: ['Abre desde las 11:00 h (~4 €/persona)', 'Vistas panorámicas de los Pirineos', 'Justo al lado de Place Clemenceau'],
-        desc: 'Subir a la Gran Noria a mediodía con luz natural regala una panorámica espectacular de los tejados de Pau y las cumbres nevadas del Pirineo.'
-      },
-      {
-        id: 'halles-de-pau',
-        name: 'Les Halles de Pau',
-        time: '13:15 h',
-        category: 'food',
-        lat: 43.2994,
-        lng: -0.3712,
-        address: '8 Rue Carnot, 64000 Pau',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Halles+de+Pau+France&query_place_id=ChIJ6bbz_nxJVg0RyMZhS8wQDPM',
-        officialUrl: 'https://www.hallesdepau.fr/',
-        badge: 'Comida Cubierta',
-        highlights: ['Abierto sábado de 07:00 a 15:00 h', 'Puestos gastronómicos variados', 'Mesas interiores resguardadas'],
-        desc: 'Mercado gastronómico cubierto ideal si queréis comer sin reserva en mesas interiores eligiendo cada uno su puesto favorito.'
-      },
-      {
-        id: 'boulevard-pyrenees',
-        name: 'Boulevard des Pyrénées',
-        time: '14:30 h',
-        category: 'sight',
-        lat: 43.2932,
-        lng: -0.3719,
-        address: 'Boulevard des Pyrénées, 64000 Pau',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Boulevard+des+Pyrenees+Pau+France&query_place_id=ChIJUWSr6tZIVg0RFGQl_V7fty0',
-        officialUrl: 'https://www.tourismepau.com/',
-        badge: 'Paseo Panorámico',
-        highlights: ['Balcón de 1,8 km sobre el valle', 'Mesas de orientación de picos', 'Conecta Place Royale con el Castillo'],
-        desc: 'El paseo más emblemático de Pau, con vistas directas a toda la cadena pirenaica desde un balcón monumental.'
-      },
-      {
-        id: 'funiculaire-pau',
-        name: 'Funiculaire de Pau',
-        time: '14:50 h',
-        category: 'sight',
-        lat: 43.2927,
-        lng: -0.3709,
-        address: 'Les Sent. du Roy, 64000 Pau',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Funiculaire+Pau+France&query_place_id=ChIJdYUEfdZIVg0R1XyhHhTyS98',
-        officialUrl: 'https://www.pau.fr/le-funiculaire',
-        badge: 'Gratis · Aventura Niños',
-        highlights: ['100% gratuito (sábados de 6:45 a 21:40 h)', 'Vagones históricos de 1908', 'Trayecto corto de bajada y subida'],
-        desc: 'Un plan breve y divertidísimo para los niños de 7 y 10 años: bajar en este histórico funicular hasta la estación y volver a subir en pocos minutos.'
-      },
-      {
-        id: 'chateau-de-pau',
-        name: 'Castillo de Pau y Carrusel Abeto',
-        time: '15:20 h',
-        category: 'sight',
-        lat: 43.2947,
-        lng: -0.3752,
-        address: 'Rue du Château, 64000 Pau',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chateau+de+Pau+France&query_place_id=ChIJ_x7OrdRIVg0RWhAkxbsAh60',
-        officialUrl: 'https://chateau-pau.fr/',
-        badge: 'Historia + Carrusel Abeto',
-        highlights: ['Patio y jardines exteriores gratuitos', 'Carrusel-abeto gigante al lado (hasta 22:00 h)', 'Lugar de nacimiento de Enrique IV'],
-        desc: 'Recorred el patio renacentista del castillo y justo al lado, en Place de la Déportation, subid al carrusel en forma de gran árbol de Navidad.'
-      },
-      {
-        id: 'place-royale',
-        name: 'Place Royale · Pueblo de Papá Noel',
-        time: '16:30 h',
-        category: 'market',
-        lat: 43.2935,
-        lng: -0.3711,
-        address: 'Place Royale, 64000 Pau',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Place+Royale+Pau+France&query_place_id=ChIJnZayF9RIVg0RQa991qCSpPg',
-        officialUrl: 'https://www.tourismepau.com/a-voir-a-faire/pau-pole-culturel/grands-rendez-vous/noel-a-pau/',
-        badge: 'Estrella Infantil · Luces 18:00 h',
-        highlights: ['Papá Noel recibe de 15:00 a 19:00 h', 'Bosque encantado, tirolina y tren infantil', 'Show luminoso del abeto a las 18:00 y 19:00 h'],
-        desc: 'El gran protagonista para los niños. Acceso gratuito al Village du Père Noël y broche final viendo el encendido nocturno y espectáculo de luces del gran árbol.'
-      }
-    ];
+    const INACTIVE_STYLE = 'bg-white/10 text-white hover:bg-white/20 font-bold';
 
-    let selectedParkingKey = 'bosquet';
-    let currentOrder = [...ALL_STOPS];
-    let map = null;
-    let markersLayer = null;
-    let routePolyline = null;
-
-    function initMapIfAvailable() {
-      if (typeof L === 'undefined') return;
-      map = L.map('map', { scrollWheelZoom: false }).setView([43.2955, -0.3715], 15);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-        maxZoom: 19
-      }).addTo(map);
-      markersLayer = L.layerGroup().addTo(map);
-    }
-
-    function getCategoryColor(cat) {
-      if (cat === 'parking') return '#059669';
-      if (cat === 'market') return '#b91c1c';
-      return '#d97706';
-    }
-
-    function haversineDistance(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                Math.sin(dLon/2) * Math.sin(dLon/2);
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-    }
-
-    function updateGoogleMapsFullRouteUrl(fullSequence) {
-      const origin = `${fullSequence[0].lat},${fullSequence[0].lng}`;
-      const destination = `${fullSequence[0].lat},${fullSequence[0].lng}`;
-      const waypoints = fullSequence.slice(1).map(s => `${s.lat},${s.lng}`).join('|');
-      const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&waypoints=${encodeURIComponent(waypoints)}&travelmode=walking`;
-      document.getElementById('gmaps-full-route').href = url;
-    }
-
-    function renderAll() {
-      const parking = PARKINGS[selectedParkingKey];
-      const fullSequence = [parking, ...currentOrder];
-      const latlngs = fullSequence.map(p => [p.lat, p.lng]);
-      latlngs.push([parking.lat, parking.lng]);
-
-      let totalKm = 0;
-      for (let i = 0; i < latlngs.length - 1; i++) {
-        totalKm += haversineDistance(latlngs[i][0], latlngs[i][1], latlngs[i+1][0], latlngs[i+1][1]);
-      }
-      const walkingKm = (totalKm * 1.25).toFixed(1).replace('.', ',');
-      document.getElementById('route-summary-badge').textContent = `${currentOrder.length} paradas + coche · ~${walkingKm} km a pie`;
-
-      if (map && markersLayer) {
-        markersLayer.clearLayers();
-        if (routePolyline) map.removeLayer(routePolyline);
-
-        routePolyline = L.polyline(latlngs, {
-          color: '#b91c1c',
-          weight: 4,
-          opacity: 0.75,
-          dashArray: '8, 8'
-        }).addTo(map);
-
-        fullSequence.forEach((stop, index) => {
-          const label = index === 0 ? 'P' : index;
-          const bg = getCategoryColor(stop.category);
-          const icon = L.divIcon({
-            className: '',
-            html: `<div class="custom-marker" style="background-color:${bg};">${label}</div>`,
-            iconSize: [34, 34],
-            iconAnchor: [17, 17]
-          });
-
-          const marker = L.marker([stop.lat, stop.lng], { icon }).addTo(markersLayer);
-          marker.bindPopup(`
-            <div style="font-family:'Outfit',sans-serif; min-width:190px;">
-              <div style="font-size:11px; font-weight:700; color:${bg}; text-transform:uppercase;">
-                ${index === 0 ? 'Punto de partida' : 'Parada #' + index}
-              </div>
-              <div style="font-size:15px; font-weight:700; color:#0f172a; margin:2px 0;">${stop.name}</div>
-              <div style="font-size:12px; color:#475569; margin-bottom:8px;">${stop.address}</div>
-              <a href="${stop.mapsUrl}" target="_blank" rel="noopener"
-                 style="display:inline-block; background:#0f172a; color:#fff; font-size:11px; font-weight:600; padding:5px 10px; border-radius:8px; text-decoration:none;">
-                 Abrir en Google Maps ↗
-              </a>
-            </div>
-          `);
-        });
-      }
-
-      const sortableContainer = document.getElementById('sortable-stops');
-      sortableContainer.innerHTML = `
-        <div class="flex items-center justify-between bg-emerald-50/90 border border-emerald-200 rounded-xl p-2.5 text-xs">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">P</span>
-            <div class="truncate">
-              <div class="font-bold text-emerald-950 truncate">${parking.name}</div>
-              <div class="text-[11px] text-emerald-700">11:00 h · Inicio y regreso</div>
-            </div>
-          </div>
-          <a href="${parking.mapsUrl}" target="_blank" rel="noopener" title="Abrir en Google Maps"
-             class="px-2 py-1 rounded-lg bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-100 shrink-0 font-bold">
-            Maps ↗
-          </a>
-        </div>
-      `;
-
-      currentOrder.forEach((stop, idx) => {
-        const bg = getCategoryColor(stop.category);
-        sortableContainer.innerHTML += `
-          <div onclick="focusStop(${stop.lat}, ${stop.lng})"
-               class="cursor-pointer flex items-center justify-between bg-white hover:bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs transition">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-6 h-6 rounded-full text-white font-bold flex items-center justify-center shrink-0" style="background-color:${bg};">${idx + 1}</span>
-              <div class="truncate">
-                <div class="font-bold text-slate-900 truncate">${stop.name}</div>
-                <div class="text-[11px] text-slate-500 truncate">${stop.badge}</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-1 shrink-0 ml-2" onclick="event.stopPropagation()">
-              <button onclick="moveStop(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}
-                      class="px-1.5 py-1 rounded hover:bg-slate-200 disabled:opacity-30 text-slate-700 font-bold" title="Subir orden">↑</button>
-              <button onclick="moveStop(${idx}, 1)" ${idx === currentOrder.length - 1 ? 'disabled' : ''}
-                      class="px-1.5 py-1 rounded hover:bg-slate-200 disabled:opacity-30 text-slate-700 font-bold" title="Bajar orden">↓</button>
-              <a href="${stop.mapsUrl}" target="_blank" rel="noopener" title="Abrir en Google Maps"
-                 class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-700 font-bold transition ml-0.5">
-                📍
-              </a>
-            </div>
-          </div>
-        `;
+    function switchView(viewName) {
+      // Ocultar todas las vistas
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.remove('active');
       });
 
-      const cardsContainer = document.getElementById('detailed-cards');
-      cardsContainer.innerHTML = '';
+      // Mostrar la vista seleccionada
+      const targetPanel = document.getElementById('view-' + viewName);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+      }
 
-      currentOrder.forEach((stop, idx) => {
-        const bg = getCategoryColor(stop.category);
-        const highlightsHtml = stop.highlights.map(h => `
-          <li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
-            <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color:${bg};"></span>
-            <span>${h}</span>
-          </li>
-        `).join('');
-
-        cardsContainer.innerHTML += `
-          <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-full text-white font-extrabold text-sm flex items-center justify-center" style="background-color:${bg};">
-                    ${idx + 1}
-                  </span>
-                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">
-                    ${stop.badge}
-                  </span>
-                </div>
-                <span class="text-xs font-semibold text-slate-500">Sugerido: ${stop.time}</span>
-              </div>
-
-              <h3 class="text-xl font-bold text-slate-900 mb-1.5">${stop.name}</h3>
-              <p class="text-xs text-slate-500 mb-3">📌 ${stop.address}</p>
-              <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                ${stop.desc}
-              </p>
-              <ul class="space-y-1.5 mb-5 bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                ${highlightsHtml}
-              </ul>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
-              <div class="flex flex-wrap gap-2">
-                <a href="${stop.mapsUrl}" target="_blank" rel="noopener"
-                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-red-700 text-white text-xs font-bold transition">
-                  📍 Google Maps
-                </a>
-                <a href="${stop.officialUrl}" target="_blank" rel="noopener"
-                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-                  🌐 Web Oficial ↗
-                </a>
-              </div>
-              <button onclick="focusStop(${stop.lat}, ${stop.lng}); document.getElementById('mapa-interactivo').scrollIntoView({behavior:'smooth'});"
-                      class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
-                👁️ Ver en mapa
-              </button>
-            </div>
-          </article>
-        `;
+      // Actualizar estilos de botones
+      Object.keys(TAB_STYLES).forEach(key => {
+        const btn = document.getElementById('tab-' + key);
+        if (!btn) return;
+        btn.className = 'tab-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm ' +
+                        (key === viewName ? TAB_STYLES[key] : INACTIVE_STYLE);
       });
 
-      updateGoogleMapsFullRouteUrl(fullSequence);
+      // Actualizar hash en la URL por si se comparte enlace directo a una pestaña
+      history.replaceState(null, '', '#' + viewName);
     }
 
-    function moveStop(index, direction) {
-      const targetIndex = index + direction;
-      if (targetIndex < 0 || targetIndex >= currentOrder.length) return;
-      const temp = currentOrder[index];
-      currentOrder[index] = currentOrder[targetIndex];
-      currentOrder[targetIndex] = temp;
-      renderAll();
-    }
-
-    function focusStop(lat, lng) {
-      if (map) {
-        map.flyTo([lat, lng], 17, { duration: 0.7 });
-      }
-    }
-
-    function setParkingOrigin(key) {
-      selectedParkingKey = key;
-      const btnBosquet = document.getElementById('btn-park-bosquet');
-      const btnVerdun = document.getElementById('btn-park-verdun');
-
-      if (key === 'bosquet') {
-        btnBosquet.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold transition';
-        btnBosquet.innerHTML = '✅ Inicio activo';
-        btnVerdun.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold transition';
-        btnVerdun.innerHTML = '🧭 Usar como inicio';
-      } else {
-        btnVerdun.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-bold transition';
-        btnVerdun.innerHTML = '✅ Inicio activo';
-        btnBosquet.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold transition';
-        btnBosquet.innerHTML = '🧭 Usar como inicio';
-      }
-      renderAll();
-    }
-
-    function applyPreset(type) {
-      if (type === 'recommended') {
-        currentOrder = [...ALL_STOPS];
-      } else if (type === 'kidsFirst') {
-        const orderIds = [
-          'chateau-de-pau',
-          'place-royale',
-          'boulevard-pyrenees',
-          'funiculaire-pau',
-          'halles-de-pau',
-          'place-clemenceau',
-          'square-george-v',
-          'place-espagne'
-        ];
-        currentOrder = orderIds.map(id => ALL_STOPS.find(s => s.id === id));
-      }
-      renderAll();
-    }
-
+    // Permitir abrir directamente una pestaña vía URL (#parkings, #turismo, #webs, #restaurantes)
     window.addEventListener('DOMContentLoaded', () => {
-      initMapIfAvailable();
-      renderAll();
+      const hash = window.location.hash.replace('#', '');
+      if (TAB_STYLES[hash]) {
+        switchView(hash);
+      }
     });
   </script>
 </body>
