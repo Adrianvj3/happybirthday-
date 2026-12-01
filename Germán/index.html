@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Truco Especial para Germán ✨</title>
+    <!-- Tailwind CSS para utilidades responsivas y estructura -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel para títulos mágicos y Montserrat para textos limpios -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f9e29c;
+            --gold-dark: #996515;
+            --felt-green: #0a3d24;
+            --felt-dark: #041d11;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at center, var(--felt-green) 0%, var(--felt-dark) 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Textura sutil de tapete de casino/mago */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Viñeta teatral oscura en los bordes */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.85);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .font-magic {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Texto dorado brillante */
+        .gold-text {
+            background: linear-gradient(to bottom, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 2px 10px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Contenedor de perspectiva 3D para las cartas */
+        .perspective-container {
+            perspective: 1200px;
+        }
+
+        /* Carta individual */
+        .magic-card {
+            width: clamp(64px, 17vw, 130px);
+            height: clamp(96px, 25.5vw, 195px);
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        margin 0.5s ease, 
+                        box-shadow 0.4s ease;
+            cursor: pointer;
+            border-radius: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .magic-card {
+                border-radius: 16px;
+            }
+        }
+
+        .magic-card:hover:not(.disabled):not(.flipped) {
+            transform: translateY(-14px) scale(1.04);
+        }
+
+        .magic-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .magic-card.selected-highlight {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.8), 0 0 50px rgba(212, 175, 55, 0.4);
+            transform: rotateY(180deg) translateY(-12px) scale(1.06);
+            z-index: 20;
+        }
+
+        /* Animación de barajado (juntar cartas en el centro) */
+        .magic-card.shuffling {
+            transition: transform 0.45s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* Caras de la carta */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: inherit;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        /* Reverso ornamental estilo Bicycle/Mago */
+        .card-back {
+            background: linear-gradient(135deg, #1a0b2e 0%, #3b0d38 50%, #140824 100%);
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+        }
+
+        .card-back-inner {
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 8px;
+            background-image: 
+                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.08) 0px, rgba(212, 175, 55, 0.08) 2px, transparent 2px, transparent 8px),
+                repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.08) 0px, rgba(212, 175, 55, 0.08) 2px, transparent 2px, transparent 8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Anverso de la carta */
+        .card-front {
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+            color: #1e293b;
+            transform: rotateY(180deg);
+            border: 2px solid #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 8px;
+        }
+
+        /* Carta especial revelada en el gran final */
+        .card-front.surprise-card {
+            background: linear-gradient(135deg, #1e1b4b 0%, #311042 50%, #1e1b4b 100%);
+            border: 2px solid var(--gold);
+            color: var(--gold-light);
+            box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.35);
+        }
+
+        .card-front.surprise-hero {
+            background: radial-gradient(circle at center, #4c1d95 0%, #1e1b4b 70%, #0f172a 100%);
+            border: 3px solid var(--gold-light);
+            box-shadow: 0 0 35px rgba(249, 226, 156, 0.9), inset 0 0 25px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Botón mágico dorado */
+        .btn-magic {
+            background: linear-gradient(135deg, var(--gold) 0%, #b4861e 100%);
+            color: #111827;
+            font-weight: 700;
+            border: 1px solid var(--gold-light);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-magic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(212, 175, 55, 0.65);
+            filter: brightness(1.08);
+        }
+
+        .btn-magic:active {
+            transform: translateY(1px);
+        }
+
+        /* Animación de pulso suave */
+        @keyframes floatGlow {
+            0%, 100% { transform: translateY(0px); filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.4)); }
+            50% { transform: translateY(-6px); filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.8)); }
+        }
+
+        .animate-float {
+            animation: floatGlow 3.5s ease-in-out infinite;
+        }
+
+        /* Destello mágico al revelar */
+        @keyframes magicFlash {
+            0% { opacity: 0.95; transform: scale(0.8); }
+            100% { opacity: 0; transform: scale(2.5); }
+        }
+
+        .flash-burst {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            margin-left: -150px;
+            margin-top: -150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,250,220,0.9) 0%, rgba(212,175,55,0.4) 40%, transparent 70%);
+            pointer-events: none;
+            z-index: 40;
+            animation: magicFlash 0.9s ease-out forwards;
+        }
+
+        /* Canvas para partículas doradas y confeti */
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between p-4 sm:p-6 md:p-8 relative">
+
+    <!-- Canvas de efectos especiales (chispas y confeti) -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Barra superior: Título sutil y botón de sonido -->
+    <header class="w-full max-w-4xl flex items-center justify-between z-10">
+        <div class="flex items-center gap-2 text-amber-300/80 text-xs sm:text-sm tracking-widest uppercase font-semibold">
+            <span>✦</span>
+            <span>Edición Especial</span>
+        </div>
+        <button id="sound-toggle" aria-label="Activar o desactivar sonido" 
+            class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 border border-amber-500/30 text-amber-200 text-xs sm:text-sm hover:bg-black/60 transition cursor-pointer">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-label">Sonido: ON</span>
+        </button>
+    </header>
+
+    <!-- Área Principal del Escenario -->
+    <main class="w-full max-w-4xl flex-1 flex flex-col items-center justify-center my-4 z-10 text-center">
+        
+        <!-- Narrativa / Guía del Mago -->
+        <div id="narrative-box" class="max-w-xl mx-auto mb-6 sm:mb-10 px-4 transition-all duration-500">
+            <div class="inline-block mb-2 text-2xl sm:text-3xl animate-float">🎩✨</div>
+            <h1 id="main-title" class="font-magic text-2xl sm:text-4xl md:text-5xl font-extrabold gold-text mb-3 tracking-wide">
+                Hola, Germán...
+            </h1>
+            <p id="main-subtitle" class="text-slate-200 text-sm sm:text-base md:text-lg leading-relaxed font-normal">
+                Dicen que la magia no existe, pero hoy el destino ha preparado una carta solo para ti. <br class="hidden sm:inline">
+                <span class="text-amber-300 font-semibold">Piensa en un deseo y elige una carta.</span>
+            </p>
+        </div>
+
+        <!-- Mesa de Cartas (5 cartas) -->
+        <div id="cards-arena" class="perspective-container w-full flex items-center justify-center gap-2 sm:gap-4 md:gap-6 my-2 sm:my-4 min-h-[140px] sm:min-h-[210px]">
+            <!-- Las 5 cartas se generan dinámicamente mediante JS -->
+        </div>
+
+        <!-- Panel de Acción / Controles de Fase -->
+        <div id="action-area" class="mt-6 sm:mt-10 min-h-[60px] flex flex-col items-center justify-center">
+            <button id="action-btn" class="hidden btn-magic px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-sm sm:text-base tracking-wide uppercase cursor-pointer">
+                Mezclar la baraja
+            </button>
+        </div>
+
+        <!-- Tarjeta Final de Felicitación Emotiva (Oculta hasta el clímax) -->
+        <div id="final-message-card" class="hidden max-w-lg mx-auto mt-4 p-5 sm:p-7 rounded-2xl bg-black/55 backdrop-blur-md border border-amber-400/50 shadow-2xl transform transition-all duration-700 scale-95 opacity-0">
+            <div class="text-amber-400 text-xs sm:text-sm uppercase tracking-[0.25em] font-bold mb-2">
+                ★ El verdadero truco eres tú ★
+            </div>
+            <h2 class="font-magic text-2xl sm:text-3xl font-extrabold gold-text mb-3">
+                ¡Muchas Felicidades, Germán!
+            </h2>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-5">
+                No importa qué carta eligieras al principio... todas las jugadas estaban destinadas a celebrar lo grande que eres. Que este nuevo año te traiga salud, risas inolvidables y todos tus deseos cumplidos.
+            </p>
+            <button id="replay-btn" class="btn-magic px-6 py-2.5 rounded-full text-xs sm:text-sm uppercase tracking-wider cursor-pointer">
+                ↻ Repetir el truco
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Pie de página discreto -->
+    <footer class="w-full text-center text-amber-200/40 text-xs z-10 pb-1">
+        Hecho con magia especialmente para Germán
+    </footer>
+
+    <script>
+        /**
+         * SINTETIZADOR DE SONIDO WEB AUDIO API
+         * Genera efectos de cartas, magia y celebración sin depender de archivos externos.
+         */
+        class MagicAudio {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playCardFlip() {
+                if (!this.enabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                // Ruido corto filtrado que simula el roce de cartón
+                const bufferSize = this.ctx.sampleRate * 0.08;
+                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+                }
+
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1200, now);
+                filter.frequency.exponentialRampToValueAtTime(3000, now + 0.08);
+
+                const gain = this.ctx.createGain();
+                gain.gain.setValueAtTime(0.35, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.ctx.destination);
+                noise.start(now);
+            }
+
+            playShuffle() {
+                if (!this.enabled) return;
+                // Secuencia rápida de flips
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => this.playCardFlip(), i * 75);
+                }
+            }
+
+            playMagicReveal() {
+                if (!this.enabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                // Arpegio celestial brillante (Do mayor con novena y séptima mayor)
+                const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.07);
+                    gain.gain.linearRampToValueAtTime(0.18, now + idx * 0.07 + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 1.4);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+
+                    osc.start(now + idx * 0.07);
+                    osc.stop(now + idx * 0.07 + 1.45);
+                });
+            }
+        }
+
+        /**
+         * MOTOR DE PARTÍCULAS Y CONFETI DORADO EN CANVAS
+         */
+        class ParticleEngine {
+            constructor(canvasId) {
+                this.canvas = document.getElementById(canvasId);
+                this.ctx = this.canvas.getContext('2d');
+                this.particles = [];
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+                this.loop();
+            }
+
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+
+            burst(x, y, count = 80, isCelebration = false) {
+                const colors = ['#f9e29c', '#d4af37', '#ffffff', '#fbbf24', '#c084fc', '#f472b6'];
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = isCelebration ? (Math.random() * 10 + 3) : (Math.random() * 5 + 1);
+                    this.particles.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - (isCelebration ? 3 : 0),
+                        size: Math.random() * (isCelebration ? 7 : 4) + 2,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        alpha: 1,
+                        decay: Math.random() * 0.015 + 0.008,
+                        gravity: isCelebration ? 0.18 : 0.03,
+                        rotation: Math.random() * 360,
+                        rotSpeed: (Math.random() - 0.5) * 10,
+                        isRect: isCelebration && Math.random() > 0.4
+                    });
+                }
+            }
+
+            loop() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                for (let i = this.particles.length - 1; i >= 0; i--) {
+                    const p = this.particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.vx *= 0.98;
+                    p.alpha -= p.decay;
+                    p.rotation += p.rotSpeed;
+
+                    if (p.alpha <= 0) {
+                        this.particles.splice(i, 1);
+                        continue;
+                    }
+
+                    this.ctx.save();
+                    this.ctx.globalAlpha = p.alpha;
+                    this.ctx.translate(p.x, p.y);
+                    this.ctx.rotate((p.rotation * Math.PI) / 180);
+                    this.ctx.fillStyle = p.color;
+
+                    if (p.isRect) {
+                        this.ctx.fillRect(-p.size, -p.size / 2, p.size * 2, p.size);
+                    } else {
+                        this.ctx.beginPath();
+                        this.ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                        this.ctx.fill();
+                    }
+                    this.ctx.restore();
+                }
+                requestAnimationFrame(() => this.loop());
+            }
+        }
+
+        /**
+         * LÓGICA PRINCIPAL DEL TRUCO DE MAGIA
+         */
+        const audio = new MagicAudio();
+        const fx = new ParticleEngine('fx-canvas');
+
+        // Baraja clásica para la Fase 1 (Ilusión de elección)
+        const classicDeck = [
+            { value: 'A', suit: '♠', color: 'text-slate-900', name: 'As de Picas' },
+            { value: 'Q', suit: '♥', color: 'text-rose-600', name: 'Reina de Corazones' },
+            { value: 'K', suit: '♦', color: 'text-rose-600', name: 'Rey de Diamantes' },
+            { value: 'J', suit: '♣', color: 'text-slate-900', name: 'Jota de Tréboles' },
+            { value: '10', suit: '♥', color: 'text-rose-600', name: 'Diez de Corazones' }
+        ];
+
+        // Cartas sorpresa para la Fase 2 (Gran Revelación)
+        const surpriseLetters = ['¡F', 'E', 'L', 'I', 'Z!'];
+
+        let currentPhase = 'PICK_INITIAL'; // PICK_INITIAL | MEMORIZE | SHUFFLING | PICK_FINAL | REVEALED
+        let chosenCardIndex = null;
+        let chosenCardData = null;
+
+        const arena = document.getElementById('cards-arena');
+        const mainTitle = document.getElementById('main-title');
+        const mainSubtitle = document.getElementById('main-subtitle');
+        const actionBtn = document.getElementById('action-btn');
+        const finalMessageCard = document.getElementById('final-message-card');
+        const replayBtn = document.getElementById('replay-btn');
+        const soundToggle = document.getElementById('sound-toggle');
+        const soundIcon = document.getElementById('sound-icon');
+        const soundLabel = document.getElementById('sound-label');
+
+        // Control de sonido
+        soundToggle.addEventListener('click', () => {
+            audio.en
