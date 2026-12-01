@@ -1,494 +1,591 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Un Truco Especial para Germán ✨</title>
-    <!-- Tailwind CSS para utilidades responsivas y estructura -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cinzel para títulos mágicos y Montserrat para textos limpios -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --gold: #d4af37;
-            --gold-light: #f9e29c;
-            --gold-dark: #996515;
-            --felt-green: #0a3d24;
-            --felt-dark: #041d11;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Para Germán — Un último truco</title>
+<style>
+  :root {
+    --bg-dark: #070b12;
+    --bg-felt: #0d2119;
+    --gold: #e5b84b;
+    --gold-light: #ffe08a;
+    --card-w: 112px;
+    --card-h: 162px;
+    --red-suit: #c92a2a;
+    --black-suit: #14171f;
+  }
 
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background: radial-gradient(circle at center, var(--felt-green) 0%, var(--felt-dark) 100%);
-            color: #f8fafc;
-            min-height: 100vh;
-            overflow-x: hidden;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-        /* Textura sutil de tapete de casino/mago */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
-            background-size: 20px 20px;
-            pointer-events: none;
-            z-index: 0;
-        }
+  body {
+    min-height: 100dvh;
+    background: radial-gradient(circle at 50% 35%, #133124 0%, var(--bg-felt) 48%, var(--bg-dark) 100%);
+    color: #f3f4f6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px;
+    overflow-x: hidden;
+  }
 
-        /* Viñeta teatral oscura en los bordes */
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.85);
-            pointer-events: none;
-            z-index: 1;
-        }
+  canvas#fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+  }
 
-        .font-magic {
-            font-family: 'Cinzel', serif;
-        }
+  .stage {
+    width: 100%;
+    max-width: 780px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+  }
 
-        /* Texto dorado brillante */
-        .gold-text {
-            background: linear-gradient(to bottom, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0px 2px 10px rgba(212, 175, 55, 0.25);
-        }
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    opacity: 0.9;
+  }
 
-        /* Contenedor de perspectiva 3D para las cartas */
-        .perspective-container {
-            perspective: 1200px;
-        }
+  h1 {
+    font-size: clamp(1.55rem, 4.5vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #ffffff 15%, var(--gold-light) 85%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 
-        /* Carta individual */
-        .magic-card {
-            width: clamp(64px, 17vw, 130px);
-            height: clamp(96px, 25.5vw, 195px);
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), 
-                        margin 0.5s ease, 
-                        box-shadow 0.4s ease;
-            cursor: pointer;
-            border-radius: 12px;
-        }
+  .instruction {
+    font-size: clamp(0.96rem, 2.8vw, 1.12rem);
+    color: #cbd5e1;
+    max-width: 540px;
+    margin: 0 auto 26px;
+    line-height: 1.5;
+    min-height: 3.1em;
+    transition: opacity 0.25s ease;
+  }
 
-        @media (min-width: 768px) {
-            .magic-card {
-                border-radius: 16px;
-            }
-        }
+  .instruction strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
 
-        .magic-card:hover:not(.disabled):not(.flipped) {
-            transform: translateY(-14px) scale(1.04);
-        }
+  /* Contenedor de cartas */
+  .deck-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 auto 28px;
+    min-height: calc(var(--card-h) + 16px);
+    perspective: 1100px;
+  }
 
-        .magic-card.flipped {
-            transform: rotateY(180deg);
-        }
+  .card-slot {
+    width: var(--card-w);
+    height: var(--card-h);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  }
 
-        .magic-card.selected-highlight {
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.8), 0 0 50px rgba(212, 175, 55, 0.4);
-            transform: rotateY(180deg) translateY(-12px) scale(1.06);
-            z-index: 20;
-        }
+  .card-slot:hover {
+    transform: translateY(-8px) scale(1.03);
+  }
 
-        /* Animación de barajado (juntar cartas en el centro) */
-        .magic-card.shuffling {
-            transition: transform 0.45s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
+  .card-slot.disabled {
+    pointer-events: none;
+    cursor: default;
+  }
 
-        /* Caras de la carta */
-        .card-face {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            border-radius: inherit;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
-            overflow: hidden;
-        }
+  .card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
 
-        /* Reverso ornamental estilo Bicycle/Mago */
-        .card-back {
-            background: linear-gradient(135deg, #1a0b2e 0%, #3b0d38 50%, #140824 100%);
-            border: 2px solid var(--gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 6px;
-        }
+  .card-slot.flipped .card-inner {
+    transform: rotateY(180deg);
+  }
 
-        .card-back-inner {
-            width: 100%;
-            height: 100%;
-            border: 1px solid rgba(212, 175, 55, 0.5);
-            border-radius: 8px;
-            background-image: 
-                repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.08) 0px, rgba(212, 175, 55, 0.08) 2px, transparent 2px, transparent 8px),
-                repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.08) 0px, rgba(212, 175, 55, 0.08) 2px, transparent 2px, transparent 8px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+  }
 
-        /* Anverso de la carta */
-        .card-front {
-            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
-            color: #1e293b;
-            transform: rotateY(180deg);
-            border: 2px solid #cbd5e1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 8px;
-        }
+  /* Cara frontal de la carta (Naipe) */
+  .card-front {
+    background: linear-gradient(160deg, #ffffff 0%, #f4f1ea 100%);
+    color: var(--black-suit);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border: 1px solid #d6cfc2;
+  }
 
-        /* Carta especial revelada en el gran final */
-        .card-front.surprise-card {
-            background: linear-gradient(135deg, #1e1b4b 0%, #311042 50%, #1e1b4b 100%);
-            border: 2px solid var(--gold);
-            color: var(--gold-light);
-            box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.35);
-        }
+  .card-front.red {
+    color: var(--red-suit);
+  }
 
-        .card-front.surprise-hero {
-            background: radial-gradient(circle at center, #4c1d95 0%, #1e1b4b 70%, #0f172a 100%);
-            border: 3px solid var(--gold-light);
-            box-shadow: 0 0 35px rgba(249, 226, 156, 0.9), inset 0 0 25px rgba(212, 175, 55, 0.5);
-        }
+  .corner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    width: 22px;
+  }
 
-        /* Botón mágico dorado */
-        .btn-magic {
-            background: linear-gradient(135deg, var(--gold) 0%, #b4861e 100%);
-            color: #111827;
-            font-weight: 700;
-            border: 1px solid var(--gold-light);
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
-            transition: all 0.3s ease;
-        }
+  .corner.bottom {
+    align-self: flex-end;
+    transform: rotate(180deg);
+  }
 
-        .btn-magic:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 22px rgba(212, 175, 55, 0.65);
-            filter: brightness(1.08);
-        }
+  .rank {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
 
-        .btn-magic:active {
-            transform: translateY(1px);
-        }
+  .suit-small {
+    font-size: 1rem;
+    margin-top: 1px;
+  }
 
-        /* Animación de pulso suave */
-        @keyframes floatGlow {
-            0%, 100% { transform: translateY(0px); filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.4)); }
-            50% { transform: translateY(-6px); filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.8)); }
-        }
+  .suit-center {
+    font-size: 2.9rem;
+    line-height: 1;
+    align-self: center;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.08));
+  }
 
-        .animate-float {
-            animation: floatGlow 3.5s ease-in-out infinite;
-        }
+  /* Dorso de la carta (CSS puro 100% compatible) */
+  .card-back {
+    transform: rotateY(180deg);
+    background-color: #162447;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(229, 184, 75, 0.16) 0, rgba(229, 184, 75, 0.16) 2px, transparent 2px, transparent 8px),
+      repeating-linear-gradient(-45deg, rgba(229, 184, 75, 0.16) 0, rgba(229, 184, 75, 0.16) 2px, transparent 2px, transparent 8px);
+    border: 5px solid #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-        /* Destello mágico al revelar */
-        @keyframes magicFlash {
-            0% { opacity: 0.95; transform: scale(0.8); }
-            100% { opacity: 0; transform: scale(2.5); }
-        }
+  .card-back::after {
+    content: "✦";
+    font-size: 1.7rem;
+    color: var(--gold);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(229, 184, 75, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(11, 18, 36, 0.85);
+  }
 
-        .flash-burst {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            width: 300px;
-            height: 300px;
-            margin-left: -150px;
-            margin-top: -150px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(255,250,220,0.9) 0%, rgba(212,175,55,0.4) 40%, transparent 70%);
-            pointer-events: none;
-            z-index: 40;
-            animation: magicFlash 0.9s ease-out forwards;
-        }
+  /* Botones */
+  .btn {
+    background: linear-gradient(135deg, var(--gold) 0%, #c89628 100%);
+    color: #0b0f17;
+    border: none;
+    padding: 13px 28px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(229, 184, 75, 0.32);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    letter-spacing: 0.02em;
+  }
 
-        /* Canvas para partículas doradas y confeti */
-        #fx-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 50;
-        }
-    </style>
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(229, 184, 75, 0.45);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Animación de desaparición de la carta elegida */
+  .vanish-burst {
+    animation: vanishCard 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes vanishCard {
+    0% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+      filter: brightness(1);
+    }
+    40% {
+      transform: scale(1.14) rotate(4deg);
+      opacity: 1;
+      filter: brightness(1.8) drop-shadow(0 0 22px var(--gold-light));
+    }
+    100% {
+      transform: scale(0.2) rotate(-14deg) translateY(-30px);
+      opacity: 0;
+    }
+  }
+
+  /* Tarjeta final de felicitación */
+  .final-reveal {
+    margin: 10px auto 0;
+    max-width: 520px;
+    background: rgba(12, 19, 32, 0.88);
+    border: 1px solid rgba(229, 184, 75, 0.42);
+    border-radius: 18px;
+    padding: 26px 22px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .final-reveal h2 {
+    font-size: 1.55rem;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+
+  .final-reveal p {
+    color: #e2e8f0;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .proof-badge {
+    display: inline-block;
+    font-size: 0.82rem;
+    color: var(--gold);
+    background: rgba(229, 184, 75, 0.12);
+    border: 1px solid rgba(229, 184, 75, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--gold-light);
+    border: 1px solid rgba(229, 184, 75, 0.45);
+    padding: 9px 20px;
+    font-size: 0.88rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(229, 184, 75, 0.14);
+  }
+
+  @media (max-width: 640px) {
+    :root {
+      --card-w: 92px;
+      --card-h: 134px;
+    }
+    .deck-grid {
+      gap: 10px;
+    }
+    .suit-center {
+      font-size: 2.3rem;
+    }
+  }
+</style>
 </head>
-<body class="flex flex-col items-center justify-between p-4 sm:p-6 md:p-8 relative">
+<body>
 
-    <!-- Canvas de efectos especiales (chispas y confeti) -->
-    <canvas id="fx-canvas"></canvas>
+<canvas id="fx-canvas"></canvas>
 
-    <!-- Barra superior: Título sutil y botón de sonido -->
-    <header class="w-full max-w-4xl flex items-center justify-between z-10">
-        <div class="flex items-center gap-2 text-amber-300/80 text-xs sm:text-sm tracking-widest uppercase font-semibold">
-            <span>✦</span>
-            <span>Edición Especial</span>
+<main class="stage">
+  <div class="eyebrow">Especial para Germán</div>
+  <h1 id="main-title">El truco de las 6 cartas</h1>
+  <p class="instruction" id="instruction">
+    Como buen mago sabes cómo va esto: <strong>elige mentalmente una de estas 6 cartas</strong>. No la toques ni hagas clic todavía, solo fíjala en tu mente.
+  </p>
+
+  <section class="deck-grid" id="deck-grid" aria-label="Cartas sobre la mesa"></section>
+
+  <button class="btn" id="action-btn">Ya la tengo memorizada</button>
+
+  <section class="final-reveal hidden" id="final-reveal">
+    <div class="proof-badge" id="proof-badge">La carta que pensaste ha desaparecido de la mesa</div>
+    <h2>¡Muchas felicidades, Germán! 🎩✨</h2>
+    <p>
+      Por un año más lleno de magia, buena música, código limpio y trucos que sigan dejando a todo el mundo con la boca abierta. ¡A disfrutarlo al máximo!
+    </p>
+    <button class="btn-ghost" id="replay-btn">Repetir el truco</button>
+  </section>
+</main>
+
+<script>
+(() => {
+  // Principio Princess Card Trick real:
+  // Los dos grupos tienen exactamente 6 y 5 cartas COMPLETAMENTE DISTINTAS entre sí.
+  // Da igual qué carta elija el espectador en el primer grupo: nunca estará en el segundo.
+  const FIRST_HAND = [
+    { rank: "K", suit: "♠", color: "black", name: "Rey de Picas" },
+    { rank: "Q", suit: "♥", color: "red",   name: "Reina de Corazones" },
+    { rank: "J", suit: "♣", color: "black", name: "Jota de Tréboles" },
+    { rank: "10", suit: "♦", color: "red",  name: "10 de Diamantes" },
+    { rank: "9", suit: "♠", color: "black", name: "9 de Picas" },
+    { rank: "8", suit: "♥", color: "red",   name: "8 de Corazones" }
+  ];
+
+  const SECOND_HAND = [
+    { rank: "K", suit: "♦", color: "red" },
+    { rank: "Q", suit: "♠", color: "black" },
+    { rank: "J", suit: "♥", color: "red" },
+    { rank: "10", suit: "♣", color: "black" },
+    { rank: "9", suit: "♥", color: "red" }
+  ];
+
+  const grid = document.getElementById("deck-grid");
+  const instruction = document.getElementById("instruction");
+  const actionBtn = document.getElementById("action-btn");
+  const finalReveal = document.getElementById("final-reveal");
+  const replayBtn = document.getElementById("replay-btn");
+  const mainTitle = document.getElementById("main-title");
+
+  let step = 0; // 0: memorizar, 1: tocar carta pensada, 2: finalizado
+
+  // Sintetizador ligero de efectos mágicos (Web Audio API sin archivos externos)
+  let audioCtx = null;
+  function playChime(type) {
+    try {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const notes = type === "vanish"
+        ? [523.25, 659.25, 783.99, 1046.5, 1318.5]
+        : [392.0, 493.88, 587.33];
+
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.06 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.55);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.06);
+        osc.stop(now + idx * 0.06 + 0.6);
+      });
+    } catch (_) {}
+  }
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function createCardElement(card, startFlipped = false) {
+    const slot = document.createElement("div");
+    slot.className = "card-slot" + (startFlipped ? " flipped" : "");
+    slot.innerHTML = `
+      <div class="card-inner">
+        <div class="card-face card-front ${card.color}">
+          <div class="corner">
+            <span class="rank">${card.rank}</span>
+            <span class="suit-small">${card.suit}</span>
+          </div>
+          <div class="suit-center">${card.suit}</div>
+          <div class="corner bottom">
+            <span class="rank">${card.rank}</span>
+            <span class="suit-small">${card.suit}</span>
+          </div>
         </div>
-        <button id="sound-toggle" aria-label="Activar o desactivar sonido" 
-            class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 border border-amber-500/30 text-amber-200 text-xs sm:text-sm hover:bg-black/60 transition cursor-pointer">
-            <span id="sound-icon">🔊</span>
-            <span id="sound-label">Sonido: ON</span>
-        </button>
-    </header>
+        <div class="card-face card-back"></div>
+      </div>
+    `;
+    return slot;
+  }
 
-    <!-- Área Principal del Escenario -->
-    <main class="w-full max-w-4xl flex-1 flex flex-col items-center justify-center my-4 z-10 text-center">
-        
-        <!-- Narrativa / Guía del Mago -->
-        <div id="narrative-box" class="max-w-xl mx-auto mb-6 sm:mb-10 px-4 transition-all duration-500">
-            <div class="inline-block mb-2 text-2xl sm:text-3xl animate-float">🎩✨</div>
-            <h1 id="main-title" class="font-magic text-2xl sm:text-4xl md:text-5xl font-extrabold gold-text mb-3 tracking-wide">
-                Hola, Germán...
-            </h1>
-            <p id="main-subtitle" class="text-slate-200 text-sm sm:text-base md:text-lg leading-relaxed font-normal">
-                Dicen que la magia no existe, pero hoy el destino ha preparado una carta solo para ti. <br class="hidden sm:inline">
-                <span class="text-amber-300 font-semibold">Piensa en un deseo y elige una carta.</span>
-            </p>
-        </div>
+  function renderInitialHand() {
+    step = 0;
+    grid.innerHTML = "";
+    finalReveal.classList.add("hidden");
+    actionBtn.classList.remove("hidden");
+    actionBtn.textContent = "Ya la tengo memorizada";
+    mainTitle.textContent = "El truco de las 6 cartas";
+    instruction.innerHTML = `Como buen mago sabes cómo va esto: <strong>elige mentalmente una de estas 6 cartas</strong>. No la toques ni hagas clic todavía, solo fíjala en tu mente.`;
 
-        <!-- Mesa de Cartas (5 cartas) -->
-        <div id="cards-arena" class="perspective-container w-full flex items-center justify-center gap-2 sm:gap-4 md:gap-6 my-2 sm:my-4 min-h-[140px] sm:min-h-[210px]">
-            <!-- Las 5 cartas se generan dinámicamente mediante JS -->
-        </div>
+    const hand = shuffleArray(FIRST_HAND);
+    hand.forEach(card => {
+      const el = createCardElement(card, false);
+      el.classList.add("disabled");
+      grid.appendChild(el);
+    });
+  }
 
-        <!-- Panel de Acción / Controles de Fase -->
-        <div id="action-area" class="mt-6 sm:mt-10 min-h-[60px] flex flex-col items-center justify-center">
-            <button id="action-btn" class="hidden btn-magic px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-sm sm:text-base tracking-wide uppercase cursor-pointer">
-                Mezclar la baraja
-            </button>
-        </div>
+  function moveToPickPhase() {
+    if (step !== 0) return;
+    step = 1;
+    playChime("flip");
+    actionBtn.classList.add("hidden");
 
-        <!-- Tarjeta Final de Felicitación Emotiva (Oculta hasta el clímax) -->
-        <div id="final-message-card" class="hidden max-w-lg mx-auto mt-4 p-5 sm:p-7 rounded-2xl bg-black/55 backdrop-blur-md border border-amber-400/50 shadow-2xl transform transition-all duration-700 scale-95 opacity-0">
-            <div class="text-amber-400 text-xs sm:text-sm uppercase tracking-[0.25em] font-bold mb-2">
-                ★ El verdadero truco eres tú ★
-            </div>
-            <h2 class="font-magic text-2xl sm:text-3xl font-extrabold gold-text mb-3">
-                ¡Muchas Felicidades, Germán!
-            </h2>
-            <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-5">
-                No importa qué carta eligieras al principio... todas las jugadas estaban destinadas a celebrar lo grande que eres. Que este nuevo año te traiga salud, risas inolvidables y todos tus deseos cumplidos.
-            </p>
-            <button id="replay-btn" class="btn-magic px-6 py-2.5 rounded-full text-xs sm:text-sm uppercase tracking-wider cursor-pointer">
-                ↻ Repetir el truco
-            </button>
-        </div>
+    const slots = Array.from(grid.children);
+    slots.forEach(s => s.classList.add("flipped"));
 
-    </main>
+    instruction.innerHTML = `Mezclando las cartas y leyendo tu mente...`;
 
-    <!-- Pie de página discreto -->
-    <footer class="w-full text-center text-amber-200/40 text-xs z-10 pb-1">
-        Hecho con magia especialmente para Germán
-    </footer>
+    setTimeout(() => {
+      // Mezcla visual rápida
+      const shuffled = shuffleArray(slots);
+      grid.innerHTML = "";
+      shuffled.forEach(s => {
+        s.classList.remove("disabled");
+        s.addEventListener("click", () => executeVanishTrick(s));
+        grid.appendChild(s);
+      });
 
-    <script>
-        /**
-         * SINTETIZADOR DE SONIDO WEB AUDIO API
-         * Genera efectos de cartas, magia y celebración sin depender de archivos externos.
-         */
-        class MagicAudio {
-            constructor() {
-                this.ctx = null;
-                this.enabled = true;
-            }
+      instruction.innerHTML = `<strong>Haz clic sobre la carta que crees que es la tuya</strong> para hacerla desaparecer.`;
+    }, 850);
+  }
 
-            init() {
-                if (!this.ctx) {
-                    const AudioContext = window.AudioContext || window.webkitAudioContext;
-                    this.ctx = new AudioContext();
-                }
-                if (this.ctx.state === 'suspended') {
-                    this.ctx.resume();
-                }
-            }
+  function executeVanishTrick(clickedSlot) {
+    if (step !== 1) return;
+    step = 2;
+    playChime("vanish");
 
-            playCardFlip() {
-                if (!this.enabled) return;
-                this.init();
-                const now = this.ctx.currentTime;
-                // Ruido corto filtrado que simula el roce de cartón
-                const bufferSize = this.ctx.sampleRate * 0.08;
-                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-                const data = buffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
-                }
+    const allSlots = Array.from(grid.children);
+    allSlots.forEach(s => s.classList.add("disabled"));
 
-                const noise = this.ctx.createBufferSource();
-                noise.buffer = buffer;
+    const rect = clickedSlot.getBoundingClientRect();
+    spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 75);
 
-                const filter = this.ctx.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.setValueAtTime(1200, now);
-                filter.frequency.exponentialRampToValueAtTime(3000, now + 0.08);
+    clickedSlot.classList.add("vanish-burst");
 
-                const gain = this.ctx.createGain();
-                gain.gain.setValueAtTime(0.35, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+    setTimeout(() => {
+      // Reemplazamos las cartas restantes por las 5 cartas del segundo grupo (boca arriba)
+      // Ninguna de estas 5 coincide con ninguna de las 6 iniciales
+      const remainingCards = shuffleArray(SECOND_HAND);
+      grid.innerHTML = "";
+      remainingCards.forEach(card => {
+        const el = createCardElement(card, true);
+        el.classList.add("disabled");
+        grid.appendChild(el);
+        requestAnimationFrame(() => {
+          setTimeout(() => el.classList.remove("flipped"), 80);
+        });
+      });
 
-                noise.connect(filter);
-                filter.connect(gain);
-                gain.connect(this.ctx.destination);
-                noise.start(now);
-            }
+      mainTitle.textContent = "¡Abracadabra!";
+      instruction.innerHTML = `Comprueba las 5 cartas que quedan sobre la mesa... <strong>¡Tu carta ha desaparecido por completo!</strong>`;
+      finalReveal.classList.remove("hidden");
 
-            playShuffle() {
-                if (!this.enabled) return;
-                // Secuencia rápida de flips
-                for (let i = 0; i < 6; i++) {
-                    setTimeout(() => this.playCardFlip(), i * 75);
-                }
-            }
+      // Segunda explosión celebratoria
+      spawnParticles(window.innerWidth * 0.5, window.innerHeight * 0.32, 95);
+    }, 820);
+  }
 
-            playMagicReveal() {
-                if (!this.enabled) return;
-                this.init();
-                const now = this.ctx.currentTime;
-                // Arpegio celestial brillante (Do mayor con novena y séptima mayor)
-                const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
-                notes.forEach((freq, idx) => {
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+  // Sistema de partículas y confeti en Canvas
+  const canvas = document.getElementById("fx-canvas");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
 
-                    gain.gain.setValueAtTime(0.001, now + idx * 0.07);
-                    gain.gain.linearRampToValueAtTime(0.18, now + idx * 0.07 + 0.04);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 1.4);
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
 
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
+  function spawnParticles(x, y, count) {
+    const colors = ["#ffe08a", "#e5b84b", "#ffffff", "#38bdf8", "#f43f5e", "#34d399"];
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 2 + Math.random() * 6.5;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.5,
+        size: 3 + Math.random() * 4.5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1,
+        decay: 0.012 + Math.random() * 0.015
+      });
+    }
+  }
 
-                    osc.start(now + idx * 0.07);
-                    osc.stop(now + idx * 0.07 + 1.45);
-                });
-            }
-        }
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.12;
+      p.alpha -= p.decay;
+      if (p.alpha <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
 
-        /**
-         * MOTOR DE PARTÍCULAS Y CONFETI DORADO EN CANVAS
-         */
-        class ParticleEngine {
-            constructor(canvasId) {
-                this.canvas = document.getElementById(canvasId);
-                this.ctx = this.canvas.getContext('2d');
-                this.particles = [];
-                this.resize();
-                window.addEventListener('resize', () => this.resize());
-                this.loop();
-            }
+  actionBtn.addEventListener("click", moveToPickPhase);
+  replayBtn.addEventListener("click", renderInitialHand);
 
-            resize() {
-                this.canvas.width = window.innerWidth;
-                this.canvas.height = window.innerHeight;
-            }
-
-            burst(x, y, count = 80, isCelebration = false) {
-                const colors = ['#f9e29c', '#d4af37', '#ffffff', '#fbbf24', '#c084fc', '#f472b6'];
-                for (let i = 0; i < count; i++) {
-                    const angle = Math.random() * Math.PI * 2;
-                    const speed = isCelebration ? (Math.random() * 10 + 3) : (Math.random() * 5 + 1);
-                    this.particles.push({
-                        x: x,
-                        y: y,
-                        vx: Math.cos(angle) * speed,
-                        vy: Math.sin(angle) * speed - (isCelebration ? 3 : 0),
-                        size: Math.random() * (isCelebration ? 7 : 4) + 2,
-                        color: colors[Math.floor(Math.random() * colors.length)],
-                        alpha: 1,
-                        decay: Math.random() * 0.015 + 0.008,
-                        gravity: isCelebration ? 0.18 : 0.03,
-                        rotation: Math.random() * 360,
-                        rotSpeed: (Math.random() - 0.5) * 10,
-                        isRect: isCelebration && Math.random() > 0.4
-                    });
-                }
-            }
-
-            loop() {
-                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-                for (let i = this.particles.length - 1; i >= 0; i--) {
-                    const p = this.particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.vy += p.gravity;
-                    p.vx *= 0.98;
-                    p.alpha -= p.decay;
-                    p.rotation += p.rotSpeed;
-
-                    if (p.alpha <= 0) {
-                        this.particles.splice(i, 1);
-                        continue;
-                    }
-
-                    this.ctx.save();
-                    this.ctx.globalAlpha = p.alpha;
-                    this.ctx.translate(p.x, p.y);
-                    this.ctx.rotate((p.rotation * Math.PI) / 180);
-                    this.ctx.fillStyle = p.color;
-
-                    if (p.isRect) {
-                        this.ctx.fillRect(-p.size, -p.size / 2, p.size * 2, p.size);
-                    } else {
-                        this.ctx.beginPath();
-                        this.ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
-                        this.ctx.fill();
-                    }
-                    this.ctx.restore();
-                }
-                requestAnimationFrame(() => this.loop());
-            }
-        }
-
-        /**
-         * LÓGICA PRINCIPAL DEL TRUCO DE MAGIA
-         */
-        const audio = new MagicAudio();
-        const fx = new ParticleEngine('fx-canvas');
-
-        // Baraja clásica para la Fase 1 (Ilusión de elección)
-        const classicDeck = [
-            { value: 'A', suit: '♠', color: 'text-slate-900', name: 'As de Picas' },
-            { value: 'Q', suit: '♥', color: 'text-rose-600', name: 'Reina de Corazones' },
-            { value: 'K', suit: '♦', color: 'text-rose-600', name: 'Rey de Diamantes' },
-            { value: 'J', suit: '♣', color: 'text-slate-900', name: 'Jota de Tréboles' },
-            { value: '10', suit: '♥', color: 'text-rose-600', name: 'Diez de Corazones' }
-        ];
-
-        // Cartas sorpresa para la Fase 2 (Gran Revelación)
-        const surpriseLetters = ['¡F', 'E', 'L', 'I', 'Z!'];
-
-        let currentPhase = 'PICK_INITIAL'; // PICK_INITIAL | MEMORIZE | SHUFFLING | PICK_FINAL | REVEALED
-        let chosenCardIndex = null;
-        let chosenCardData = null;
-
-        const arena = document.getElementById('cards-arena');
-        const mainTitle = document.getElementById('main-title');
-        const mainSubtitle = document.getElementById('main-subtitle');
-        const actionBtn = document.getElementById('action-btn');
-        const finalMessageCard = document.getElementById('final-message-card');
-        const replayBtn = document.getElementById('replay-btn');
-        const soundToggle = document.getElementById('sound-toggle');
-        const soundIcon = document.getElementById('sound-icon');
-        const soundLabel = document.getElementById('sound-label');
-
-        // Control de sonido
-        soundToggle.addEventListener('click', () => {
-            audio.en
+  renderInitialHand();
+})();
+</script>
+</body>
+</html>
