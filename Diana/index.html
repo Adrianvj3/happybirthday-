@@ -1,128 +1,144 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>¡Feliz Cumpleaños, Diana! 🏔️✨</title>
-    <!-- Carga de Tailwind CSS para diseño responsivo y utilidades -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Carga de Google Fonts: Outfit para títulos modernos y Plus Jakarta Sans para lectura fluida -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        display: ['"Outfit"', 'sans-serif'],
-                    },
-                    colors: {
-                        alpine: {
-                            night: '#0f172a',
-                            dusk: '#1e293b',
-                            dawn: '#7c2d12',
-                            gold: '#f59e0b',
-                            sun: '#fde68a',
-                            pine: '#064e3b',
-                            sage: '#10b981'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
     <style>
-        /* Estilos personalizados para animaciones atmosféricas, parallax y efectos visuales */
+        /* ==========================================================================
+           1. VARIABLES DE DISEÑO Y PALETA ATMOSFÉRICA DINÁMICA (CSS PURO)
+           ========================================================================== */
         :root {
-            --sky-top: #090d16;
-            --sky-mid: #1e293b;
-            --sky-horizon: #475569;
-            --sun-y: 85%;
-            --sun-opacity: 0.15;
-            --sun-scale: 0.7;
+            --sky-top: #070b14;
+            --sky-mid: #162038;
+            --sky-horizon: #334155;
+            --sun-y: 88%;
+            --sun-opacity: 0.12;
+            --sun-scale: 0.65;
             --mountain-far: #1e293b;
             --mountain-mid: #0f172a;
-            --mountain-near: #061310;
+            --mountain-near: #05110e;
+
+            --card-bg: rgba(15, 23, 42, 0.72);
+            --card-border: rgba(255, 255, 255, 0.16);
+            --gold: #fbbf24;
+            --gold-strong: #f59e0b;
+            --gold-soft: #fde68a;
+            --emerald: #34d399;
+            --emerald-bg: rgba(16, 185, 129, 0.16);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+
+            --font-display: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
+            min-height: 100vh;
+            font-family: var(--font-sans);
+            color: var(--text-main);
             background-color: var(--sky-top);
-            color: #f8fafc;
-            transition: background-color 1.2s ease;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            line-height: 1.6;
+            transition: background-color 1.4s ease;
         }
 
-        /* Cielo dinámico controlado por variables CSS que cambian según el progreso de la ruta */
+        /* ==========================================================================
+           2. CAPAS DE FONDO DECORATIVAS (STRICT pointer-events: none)
+           ========================================================================== */
+        #sky-backdrop,
+        #stars-layer,
+        #dynamic-sun,
+        #mountains-container,
+        #celebration-canvas,
+        .cloud-float,
+        .bg-glow {
+            pointer-events: none !important;
+            user-select: none;
+        }
+
         #sky-backdrop {
             position: fixed;
             inset: 0;
-            z-index: -3;
+            z-index: 0;
             background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-horizon) 100%);
             transition: all 1.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Sol dinámico que asciende con la ruta */
-        #dynamic-sun {
-            position: fixed;
-            left: 50%;
-            top: var(--sun-y);
-            transform: translate(-50%, -50%) scale(var(--sun-scale));
-            width: 260px;
-            height: 260px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #fffbeb 0%, #fcd34d 35%, rgba(245, 158, 11, 0.4) 65%, rgba(245, 158, 11, 0) 75%);
-            box-shadow: 0 0 90px rgba(251, 191, 36, 0.6);
-            opacity: var(--sun-opacity);
-            z-index: -2;
-            pointer-events: none;
-            transition: top 1.6s cubic-bezier(0.22, 1, 0.36, 1),
-                        opacity 1.6s ease,
-                        transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        /* Estrellas que se desvanecen al amanecer */
         #stars-layer {
             position: fixed;
             inset: 0;
-            z-index: -2;
-            pointer-events: none;
+            z-index: 1;
             transition: opacity 1.5s ease;
         }
 
         .star {
             position: absolute;
-            background: white;
+            background: #ffffff;
             border-radius: 50%;
             animation: twinkle var(--duration, 3s) infinite ease-in-out;
         }
 
         @keyframes twinkle {
             0%, 100% { opacity: 0.2; transform: scale(0.8); }
-            50% { opacity: 1; transform: scale(1.2); }
+            50% { opacity: 1; transform: scale(1.25); }
         }
 
-        /* Cordilleras en capas con efecto parallax suave */
+        #dynamic-sun {
+            position: fixed;
+            left: 50%;
+            top: var(--sun-y);
+            transform: translate(-50%, -50%) scale(var(--sun-scale));
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fffbeb 0%, #fcd34d 35%, rgba(245, 158, 11, 0.42) 65%, rgba(245, 158, 11, 0) 75%);
+            box-shadow: 0 0 100px rgba(251, 191, 36, 0.65);
+            opacity: var(--sun-opacity);
+            z-index: 2;
+            transition: top 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 1.6s ease,
+                        transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cloud-float {
+            position: fixed;
+            z-index: 2;
+            opacity: 0.16;
+            animation: driftSlow linear infinite;
+        }
+
+        @keyframes driftSlow {
+            0% { transform: translateX(-220px); }
+            100% { transform: translateX(calc(100vw + 220px)); }
+        }
+
         #mountains-container {
             position: fixed;
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 48vh;
-            z-index: -1;
-            pointer-events: none;
+            height: 46vh;
+            z-index: 3;
             overflow: hidden;
         }
 
         .mountain-layer {
             position: absolute;
-            bottom: -5px;
+            bottom: -4px;
             left: -5%;
             width: 110%;
             transition: transform 0.25s ease-out;
@@ -132,51 +148,634 @@
             transition: fill 1.5s ease;
         }
 
-        /* Nubes flotantes */
-        @keyframes driftSlow {
-            0% { transform: translateX(-15vw); }
-            100% { transform: translateX(115vw); }
-        }
-
-        .cloud-float {
+        #celebration-canvas {
             position: fixed;
-            pointer-events: none;
-            z-index: -1;
-            opacity: 0.18;
-            animation: driftSlow linear infinite;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 90;
         }
 
-        /* Tarjetas con efecto cristal (Glassmorphism) */
-        .glass-card {
-            background: rgba(15, 23, 42, 0.58);
+        /* ==========================================================================
+           3. BOTONES INTERACTIVOS Y ACCESIBILIDAD TÁCTIL (MÓVIL + GITHUB PAGES)
+           ========================================================================== */
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            position: relative;
+            z-index: 25;
+            border: none;
+            outline: none;
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.95rem 1.75rem;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #090d16;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            animation: gentlePulse 2.8s infinite;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.07);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.9rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: var(--gold-soft);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.97);
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { box-shadow: 0 8px 22px -4px rgba(245, 158, 11, 0.45), 0 0 0 0 rgba(251, 191, 36, 0.45); }
+            50% { box-shadow: 0 8px 22px -4px rgba(245, 158, 11, 0.45), 0 0 0 10px rgba(251, 191, 36, 0); }
+        }
+
+        /* ==========================================================================
+           4. ESTRUCTURA PRINCIPAL Y TARJETAS GLASSMORPHISM
+           ========================================================================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            padding: 0.75rem 1rem;
+        }
+
+        .header-bar {
+            max-width: 880px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.8);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.45);
-            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+            border: 1px solid var(--card-border);
+            border-radius: 1.15rem;
+            padding: 0.65rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
         }
 
-        .glass-card:hover {
-            border-color: rgba(251, 191, 36, 0.38);
+        .altitude-info {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
         }
 
-        /* Animación de entrada suave para elementos desbloqueados */
+        .altitude-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 0.75rem;
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .altitude-kicker {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .altitude-value {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: #ffffff;
+        }
+
+        .altitude-stage {
+            font-weight: 400;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .progress-track {
+            flex: 1;
+            max-width: 220px;
+            height: 8px;
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 10%;
+            background: linear-gradient(90deg, #f59e0b 0%, #fde047 55%, #34d399 100%);
+            border-radius: 999px;
+            transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 0.9rem;
+            border-radius: 0.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--gold-soft);
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .audio-btn.is-active {
+            background: rgba(16, 185, 129, 0.22);
+            border-color: rgba(52, 211, 153, 0.55);
+            color: #a7f3d0;
+        }
+
+        .sound-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+        }
+
+        .sound-bars span {
+            width: 3px;
+            height: 4px;
+            background: currentColor;
+            border-radius: 2px;
+            transition: height 0.2s ease;
+        }
+
+        .audio-btn.is-active .sound-bars span:nth-child(1) { animation: eqBar 0.7s infinite alternate; }
+        .audio-btn.is-active .sound-bars span:nth-child(2) { animation: eqBar 0.5s infinite alternate 0.2s; }
+        .audio-btn.is-active .sound-bars span:nth-child(3) { animation: eqBar 0.8s infinite alternate 0.1s; }
+
+        @keyframes eqBar {
+            0% { height: 4px; }
+            100% { height: 12px; }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 1.25rem 1rem 4rem;
+            flex: 1;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 1.65rem;
+            padding: 1.75rem;
+            box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.55);
+            position: relative;
+            z-index: 20;
+        }
+
+        @media (min-width: 640px) {
+            .glass-card {
+                padding: 2.5rem;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
         @keyframes revealUp {
-            from {
-                opacity: 0;
-                transform: translateY(28px) scale(0.98);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .animate-reveal {
-            animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* Animación del deseo flotando hacia el cielo */
+        /* ==========================================================================
+           5. PANTALLA DE BIENVENIDA Y SECCIONES DE EXPEDICIÓN
+           ========================================================================== */
+        .welcome-wrapper {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            background: rgba(251, 191, 36, 0.15);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: var(--gold-soft);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.25rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .hero-highlight {
+            background: linear-gradient(90deg, #fde68a, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 0 auto 2rem;
+        }
+
+        .section-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 0.5rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Tarjetas de Hitos */
+        .milestones-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .milestone-card {
+            border-width: 1.5px;
+            border-color: rgba(251, 191, 36, 0.42);
+            transition: border-color 0.4s ease;
+        }
+
+        .milestone-card.is-completed {
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+
+        .milestone-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .tag-altitude {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(251, 191, 36, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: var(--gold);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .tag-concept {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            background: var(--emerald-bg);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            color: var(--emerald);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .milestone-status {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gold-soft);
+        }
+
+        .milestone-card.is-completed .milestone-status {
+            color: var(--emerald);
+        }
+
+        .milestone-title {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.85rem;
+            color: #ffffff;
+        }
+
+        .milestone-quote {
+            border-left: 4px solid var(--gold);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            font-style: italic;
+            color: var(--gold-soft);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .milestone-text {
+            color: #e2e8f0;
+            font-size: 0.96rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .completed-banner {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 1.1rem;
+            border-radius: 0.95rem;
+            background: var(--emerald-bg);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #a7f3d0;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        /* ==========================================================================
+           6. MOCHILA DE FORTALEZAS (5 OBJETOS INTERACTIVOS)
+           ========================================================================== */
+        .backpack-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .gear-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .gear-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .gear-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0.5rem;
+            border-radius: 1.1rem;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            color: #f1f5f9;
+            transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .gear-btn:hover {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: rgba(251, 191, 36, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .gear-btn.is-selected {
+            background: rgba(245, 158, 11, 0.22);
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+        }
+
+        .gear-btn.is-explored:not(.is-selected) {
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+
+        .gear-emoji {
+            font-size: 2rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .gear-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+
+        .gear-sub {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            margin-top: 0.15rem;
+        }
+
+        .gear-btn.is-explored .gear-sub {
+            color: var(--emerald);
+        }
+
+        .gear-viewer {
+            background: rgba(9, 13, 22, 0.75);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 1.25rem;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .gear-viewer {
+                flex-direction: row;
+                align-items: flex-start;
+                padding: 1.5rem;
+            }
+        }
+
+        .gear-viewer-icon {
+            font-size: 2.4rem;
+            width: 64px;
+            height: 64px;
+            border-radius: 1rem;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .gear-habit-box {
+            margin-top: 0.85rem;
+            padding: 0.85rem 1rem;
+            border-radius: 0.85rem;
+            background: rgba(6, 78, 59, 0.55);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #a7f3d0;
+            font-size: 0.88rem;
+        }
+
+        /* ==========================================================================
+           7. LA CIMA, DESEOS AL VIENTO Y NOTIFICACIONES
+           ========================================================================== */
+        .summit-card {
+            border: 2px solid rgba(251, 191, 36, 0.6);
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.9) 100%);
+            text-align: center;
+        }
+
+        .summit-letter {
+            background: rgba(9, 13, 22, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 1.25rem;
+            padding: 1.4rem;
+            margin: 1.5rem 0;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            font-size: 1rem;
+            color: #f1f5f9;
+        }
+
+        .wish-box {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            border-radius: 1.25rem;
+            padding: 1.35rem;
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .wish-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.9rem;
+        }
+
+        @media (min-width: 640px) {
+            .wish-form {
+                flex-direction: row;
+            }
+        }
+
+        .wish-input {
+            flex: 1;
+            padding: 0.9rem 1.1rem;
+            border-radius: 0.9rem;
+            background: rgba(2, 6, 23, 0.9);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+
+        .wish-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .wish-input:focus {
+            border-color: var(--gold);
+        }
+
+        .wishes-log {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .wish-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            color: var(--gold-soft);
+            font-size: 0.82rem;
+            animation: revealUp 0.4s ease forwards;
+        }
+
         @keyframes floatWishUp {
             0% {
                 opacity: 0;
@@ -188,11 +787,11 @@
             }
             85% {
                 opacity: 0.95;
-                transform: translate(calc(-50% + var(--drift-x, 20px)), -420px) scale(1.05);
+                transform: translate(calc(-50% + var(--drift-x, 20px)), -380px) scale(1.04);
             }
             100% {
                 opacity: 0;
-                transform: translate(calc(-50% + var(--drift-x, 30px)), -540px) scale(0.7);
+                transform: translate(calc(-50% + var(--drift-x, 30px)), -500px) scale(0.75);
             }
         }
 
@@ -200,214 +799,1077 @@
             position: fixed;
             left: 50%;
             bottom: 22%;
-            z-index: 60;
-            pointer-events: none;
-            animation: floatWishUp 6.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            z-index: 95;
+            pointer-events: none !important;
+            animation: floatWishUp 6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
         }
 
-        /* Pulso luminoso para botones de acción principal */
-        @keyframes gentlePulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
-            50% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+        .floating-wish-pill {
+            padding: 0.7rem 1.3rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #fde68a 0%, #fbbf24 100%);
+            color: #090d16;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.95rem;
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.85);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
         }
 
-        .btn-glow {
-            animation: gentlePulse 2.8s infinite;
+        .toast {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            left: 1.25rem;
+            max-width: 420px;
+            margin-left: auto;
+            z-index: 100;
+            pointer-events: none !important;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: var(--gold-soft);
+            padding: 0.85rem 1.15rem;
+            border-radius: 1rem;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            transform: translateY(140%);
+            opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
         }
 
-        /* Estilo personalizado para barra de desplazamiento */
-        ::-webkit-scrollbar {
-            width: 8px;
+        .toast.is-visible {
+            transform: translateY(0);
+            opacity: 1;
         }
-        ::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.8);
+
+        .app-footer {
+            position: relative;
+            z-index: 20;
+            text-align: center;
+            padding: 1.25rem 1rem;
+            font-size: 0.8rem;
+            color: rgba(226, 232, 240, 0.75);
         }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(245, 158, 11, 0.5);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(245, 158, 11, 0.8);
+
+        @media (max-width: 480px) {
+            .altitude-stage {
+                display: none;
+            }
+            .progress-track {
+                max-width: 95px;
+            }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-amber-400 selection:text-slate-900">
+<body>
 
-    <!-- Canvas superior para celebración de confeti dorado, destellos y pétalos en la cima -->
-    <canvas id="celebration-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+    <!-- Canvas superior para celebración en la cima (pointer-events: none) -->
+    <canvas id="celebration-canvas"></canvas>
 
-    <!-- Fondo atmosférico dinámico -->
+    <!-- Capas atmosféricas de fondo (pointer-events: none) -->
     <div id="sky-backdrop"></div>
     <div id="stars-layer"></div>
     <div id="dynamic-sun"></div>
 
-    <!-- Nubes SVG sutiles -->
-    <svg class="cloud-float w-64 h-24 top-20" style="animation-duration: 65s; animation-delay: -10s;" viewBox="0 0 200 60" fill="white">
+    <!-- Nubes SVG decorativas -->
+    <svg class="cloud-float" style="width: 240px; height: 80px; top: 14%; animation-duration: 65s; animation-delay: -10s;" viewBox="0 0 200 60" fill="white">
         <path d="M25,50 Q10,50 10,38 Q10,26 24,25 Q30,10 50,12 Q68,5 85,18 Q105,12 120,25 Q140,25 142,38 Q145,50 125,50 Z"/>
     </svg>
-    <svg class="cloud-float w-80 h-28 top-36" style="animation-duration: 85s; animation-delay: -35s;" viewBox="0 0 200 60" fill="white">
+    <svg class="cloud-float" style="width: 300px; height: 95px; top: 26%; animation-duration: 85s; animation-delay: -35s;" viewBox="0 0 200 60" fill="white">
         <path d="M30,52 Q12,52 12,40 Q12,28 28,26 Q38,12 60,15 Q82,6 102,20 Q124,15 138,28 Q160,28 162,40 Q164,52 142,52 Z"/>
     </svg>
 
-    <!-- Cordilleras SVG en 3 capas con efecto parallax -->
+    <!-- Cordilleras SVG en 3 capas -->
     <div id="mountains-container">
-        <!-- Cordillera Lejana -->
-        <svg id="mtn-far" class="mountain-layer h-full" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <svg id="mtn-far" class="mountain-layer" style="height: 100%;" viewBox="0 0 1440 320" preserveAspectRatio="none">
             <path fill="var(--mountain-far)" d="M0,224L80,192C160,160,320,96,480,106.7C640,117,800,203,960,202.7C1120,203,1280,117,1360,74.7L1440,32L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
         </svg>
-        <!-- Cordillera Media (Picos alpinos afilados) -->
-        <svg id="mtn-mid" class="mountain-layer h-5/6" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <svg id="mtn-mid" class="mountain-layer" style="height: 84%;" viewBox="0 0 1440 320" preserveAspectRatio="none">
             <path fill="var(--mountain-mid)" d="M0,260 L160,140 L310,235 L490,95 L680,220 L860,110 L1050,210 L1240,85 L1440,215 L1440,320 L0,320 Z"></path>
         </svg>
-        <!-- Cordillera Cercana (Silueta de bosque y roca) -->
-        <svg id="mtn-near" class="mountain-layer h-2/3" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <svg id="mtn-near" class="mountain-layer" style="height: 66%;" viewBox="0 0 1440 320" preserveAspectRatio="none">
             <path fill="var(--mountain-near)" d="M0,280 L120,210 L240,265 L410,175 L590,275 L760,165 L940,260 L1140,155 L1310,245 L1440,190 L1440,320 L0,320 Z"></path>
         </svg>
     </div>
 
-    <!-- Barra Superior de Navegación / Altímetro de Progreso y Control de Audio -->
-    <header class="sticky top-0 z-40 px-4 py-3 sm:px-8">
-        <div class="max-w-4xl mx-auto glass-card rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
-            <!-- Indicador de Altitud / Ruta -->
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
-                    <!-- Icono SVG Montaña -->
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <!-- Barra Superior de Altímetro y Control de Audio -->
+    <header class="app-header">
+        <div class="header-bar">
+            <div class="altitude-info">
+                <div class="altitude-icon" aria-hidden="true">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L14 6l-4.5 7.5L7 10 3 20z"/>
                     </svg>
                 </div>
                 <div>
-                    <div class="text-xs uppercase tracking-wider text-amber-300/90 font-semibold">Expedición Diana</div>
-                    <div class="text-sm font-display font-bold text-white flex items-center gap-2">
+                    <div class="altitude-kicker">Expedición Diana</div>
+                    <div class="altitude-value">
                         <span id="altitude-display">1.200 m</span>
-                        <span class="text-xs font-normal text-slate-300 hidden sm:inline" id="stage-label">• Campamento Base</span>
+                        <span class="altitude-stage" id="stage-label">• Campamento Base</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Barra de progreso de ascensión -->
-            <div class="flex-1 max-w-[140px] sm:max-w-xs mx-2">
-                <div class="w-full h-2 bg-slate-800/80 rounded-full overflow-hidden border border-white/10">
-                    <div id="altitude-bar" class="h-full bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-400 rounded-full transition-all duration-700" style="width: 15%;"></div>
-                </div>
+            <div class="progress-track" aria-label="Progreso de ascensión">
+                <div id="altitude-bar" class="progress-fill"></div>
             </div>
 
-            <!-- Botón de Sonido Ambiental (Web Audio API) -->
-            <button id="audio-toggle-btn" type="button" aria-label="Activar o desactivar sonido ambiental" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-medium text-amber-100 transition active:scale-95">
-                <span id="audio-icon">🔇</span>
-                <span class="hidden sm:inline" id="audio-text">Brisa Alpina</span>
+            <button id="audio-toggle-btn" type="button" class="audio-btn" aria-pressed="false">
+                <span class="sound-bars" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+                <span id="audio-label">Brisa Alpina: OFF</span>
             </button>
         </div>
     </header>
 
-    <!-- Contenedor Principal -->
-    <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 relative z-10">
+    <!-- Contenido Principal -->
+    <main class="main-container">
 
         <!-- FASE 0: PANTALLA DE BIENVENIDA -->
-        <section id="welcome-screen" class="min-h-[72vh] flex flex-col items-center justify-center text-center animate-reveal">
-            <div class="glass-card rounded-3xl p-7 sm:p-12 max-w-2xl w-full relative overflow-hidden">
-                <!-- Destello decorativo superior -->
-                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
-
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs sm:text-sm font-semibold tracking-wide mb-6">
-                    ✨ UNA RUTA ESPECIAL PARA CELEBRARTE ✨
-                </span>
-
-                <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
-                    ¡Feliz Cumpleaños, <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400">Diana</span>!
+        <section id="welcome-screen" class="welcome-wrapper animate-reveal">
+            <div class="glass-card" style="max-width: 650px; width: 100%;">
+                <div class="pill-badge">✨ UNA RUTA ESPECIAL PARA CELEBRARTE ✨</div>
+                <h1 class="hero-title">
+                    ¡Feliz Cumpleaños, <span class="hero-highlight">Diana</span>!
                 </h1>
-
-                <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-8 max-w-xl mx-auto">
+                <p class="hero-subtitle">
                     Hoy celebramos tu luz, tu sonrisa contagiosa y esa energía montañera con la que afrontas cada sendero de la vida. El sol está a punto de salir sobre las cumbres... ¿comenzamos la ascensión?
                 </p>
-
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <button id="start-journey-btn" type="button" class="btn-glow w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-display font-bold text-base sm:text-lg shadow-xl transition transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2.5">
-                        <span>Encender el amanecer</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                        </svg>
-                    </button>
-                </div>
-
-                <p class="mt-5 text-xs text-slate-400">
-                    💡 Consejo: Activa la "Brisa Alpina" arriba a la derecha para una experiencia más inmersiva.
+                <button id="start-journey-btn" type="button" class="btn-primary">
+                    <span>Iniciar la ruta</span>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+                <p style="margin-top: 1.1rem; font-size: 0.78rem; color: #94a3b8;">
+                    🎶 Al iniciar la ruta se encenderá suavemente la brisa alpina (puedes activarla o silenciarla cuando quieras arriba).
                 </p>
             </div>
         </section>
 
-        <!-- FASE 1: RUTA DE HITOS INTERACTIVOS Y MOCHILA DE FORTALEZAS -->
-        <div id="expedition-content" class="hidden space-y-10 pb-16">
+        <!-- FASE 1: EXPEDICIÓN INTERACTIVA -->
+        <div id="expedition-content" class="section-stack hidden">
 
-            <!-- Introducción breve al sendero -->
-            <div class="text-center max-w-2xl mx-auto animate-reveal">
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">El Sendero de tu Nuevo Año</h2>
-                <p class="text-slate-200/90 text-sm sm:text-base">
-                    Avanza etapa por etapa completando cada pequeño ritual de montaña. Con cada paso, el sol ascenderá iluminando el horizonte.
-                </p>
+            <div class="section-header animate-reveal">
+                <h2>El Sendero de tu Nuevo Año</h2>
+                <p>Completa cada etapa pulsando su botón. Con cada paso ganarás altitud y verás amanecer sobre las montañas.</p>
             </div>
 
-            <!-- CONTENEDOR DE ETAPAS DE LA RUTA -->
-            <div id="milestones-container" class="space-y-6 relative">
-                <!-- Las tarjetas de hitos se renderizan y desbloquean dinámicamente mediante JavaScript -->
-            </div>
+            <!-- Lista de 4 hitos interactivos -->
+            <div id="milestones-container" class="milestones-list"></div>
 
-            <!-- SECCIÓN: MOCHILA DE FORTALEZAS Y PSICOLOGÍA POSITIVA -->
-            <section id="backpack-section" class="glass-card rounded-3xl p-6 sm:p-8 animate-reveal">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-white/10 pb-5">
+            <!-- Mochila de Fortalezas (5 objetos) -->
+            <section class="glass-card animate-reveal" aria-labelledby="backpack-heading">
+                <div class="backpack-header">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Herramientas para el camino</span>
-                        <h3 class="font-display text-2xl font-bold text-white mt-1">🎒 Tu Mochila de Fortalezas</h3>
-                        <p class="text-sm text-slate-300 mt-1">Toca cada elemento de tu equipo montañero para descubrir un anclaje de psicología positiva para este año.</p>
+                        <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--emerald);">
+                            Herramientas para tu vuelta al sol
+                        </span>
+                        <h3 id="backpack-heading" style="font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; margin-top: 0.2rem;">
+                            🎒 Tu Mochila de Fortalezas
+                        </h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">
+                            Toca cada pieza de equipo montañero para descubrir su mensaje de psicología positiva y un micro-hábito.
+                        </p>
                     </div>
-                    <div class="text-xs px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 self-start sm:self-center">
+                    <div class="tag-concept">
                         <span id="backpack-counter">0</span>/5 explorados
                     </div>
                 </div>
 
-                <!-- Botones de equipo montañero -->
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6" id="gear-grid">
-                    <!-- Generados por JS -->
-                </div>
+                <div id="gear-grid" class="gear-grid"></div>
 
-                <!-- Visor del mensaje de psicología positiva seleccionado -->
-                <div id="gear-viewer" class="rounded-2xl bg-slate-900/70 border border-amber-400/25 p-5 sm:p-6 transition-all duration-300">
-                    <div class="flex items-start gap-4">
-                        <div id="gear-viewer-icon" class="text-3xl sm:text-4xl bg-amber-500/15 p-3 rounded-2xl border border-amber-400/20 shrink-0">🧭</div>
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <h4 id="gear-viewer-title" class="font-display font-bold text-lg text-amber-300">Selecciona un objeto de tu mochila</h4>
-                                <span id="gear-viewer-tag" class="text-xs px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300">Psicología Positiva</span>
-                            </div>
-                            <p id="gear-viewer-desc" class="text-slate-200 text-sm sm:text-base leading-relaxed mb-3">
-                                Cada pieza de equipo en la montaña tiene un propósito, igual que tus fortalezas personales. Pulsa sobre la brújula, la cantimplora, el mapa, el mosquetón o las botas.
-                            </p>
-                            <div id="gear-viewer-practice" class="hidden text-xs sm:text-sm bg-emerald-950/60 border border-emerald-500/30 text-emerald-200 rounded-xl p-3">
-                                <!-- Micro-ejercicio positivo -->
-                            </div>
+                <div id="gear-viewer" class="gear-viewer">
+                    <div id="gear-viewer-icon" class="gear-viewer-icon">🧭</div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+                            <h4 id="gear-viewer-title" style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--gold);">
+                                Elige un objeto de tu mochila
+                            </h4>
+                            <span id="gear-viewer-tag" class="tag-altitude">Psicología Positiva</span>
                         </div>
+                        <p id="gear-viewer-desc" style="font-size: 0.94rem; color: #e2e8f0;">
+                            Pulsa sobre la Brújula, la Cantimplora, el Mapa, el Mosquetón o las Botas para abrir su tarjeta inspiradora.
+                        </p>
+                        <div id="gear-viewer-practice" class="gear-habit-box hidden"></div>
                     </div>
                 </div>
             </section>
 
-            <!-- SECCIÓN FINAL: LA CIMA Y CELEBRACIÓN DE CUMPLEAÑOS (Se desbloquea al completar los hitos) -->
-            <section id="summit-celebration" class="hidden glass-card rounded-3xl p-7 sm:p-11 border-2 border-amber-300/50 relative overflow-hidden animate-reveal">
-                <!-- Resplandor dorado de cumbre -->
-                <div class="absolute inset-0 bg-gradient-to-b from-amber-400/15 via-transparent to-emerald-500/10 pointer-events-none"></div>
+            <!-- Sección Final: La Cima (se desbloquea al completar la etapa 4) -->
+            <section id="summit-celebration" class="glass-card summit-card hidden animate-reveal">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">🏔️☀️</div>
+                <div class="pill-badge">COTA MÁXIMA ALCANZADA • 3.000 M</div>
+                <h2 style="font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.75rem;">
+                    ¡Felicidades en la cima, <span class="hero-highlight">Diana</span>!
+                </h2>
 
-                <div class="relative z-10 text-center max-w-2xl mx-auto">
-                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-500 text-slate-950 text-3xl shadow-lg mb-5">
-                        🏔️
+                <div class="summit-letter">
+                    <p>
+                        En la montaña, las mejores vistas no pertenecen a quien sube más rápido, sino a quien sabe detenerse a respirar, agradecer el paisaje y compartir alegría con quienes caminan a su lado.
+                    </p>
+                    <p>
+                        <strong>Tú eres exactamente esa clase de luz, Diana.</strong> Tu optimismo genuino, tu calidez y tu fuerza serena convierten cualquier cuesta en una aventura memorable. Que este nuevo año te regale cumbres despejadas, senderos llenos de risas, salud a raudales y la certeza de todo lo valiosa que eres.
+                    </p>
+                    <p style="font-family: var(--font-display); font-weight: 700; color: var(--gold);">
+                        ¡Feliz cumpleaños, montañera! Que nunca te falten motivos para mirar hacia arriba y sonreír. 💛✨
+                    </p>
+                </div>
+
+                <!-- Lanzador de deseos al cielo -->
+                <div class="wish-box">
+                    <label for="wish-input" style="display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--gold-soft); margin-bottom: 0.25rem;">
+                        🌬️ Lanza un deseo o propósito al cielo desde la cima
+                    </label>
+                    <p style="font-size: 0.86rem; color: var(--text-muted);">
+                        Escribe una intención, un sueño o algo por lo que brindar en tu nuevo año y míralo elevarse hacia el horizonte.
+                    </p>
+                    <div class="wish-form">
+                        <input id="wish-input" class="wish-input" type="text" maxlength="90" placeholder="Ej: Seguir descubriendo cumbres y momentos felices...">
+                        <button id="send-wish-btn" type="button" class="btn-primary">
+                            <span>Lanzar deseo al cielo</span>
+                            <span>✨</span>
+                        </button>
                     </div>
+                    <div id="wishes-log" class="wishes-log"></div>
+                </div>
 
-                    <div class="text-xs sm:text-sm font-bold uppercase tracking-widest text-amber-300 mb-2">
-                        COTA MÁXIMA ALCANZADA • ¡FELIZ CUMPLEAÑOS!
-                    </div>
+                <button id="celebrate-summit-btn" type="button" class="btn-secondary">
+                    🎉 Celebrar en la cima (Lluvia de destellos)
+                </button>
+            </section>
 
-                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white mb-5 leading-tight">
-                        ¡Lo lograste, Diana! <br>
-                        <span class="text-amber-300">A por una vuelta al sol brillante</span>
-                    </h2>
+        </div>
+    </main>
 
-                    <div class="space-y-4 text-slate-100 text-base sm:text-lg leading-relaxed mb-8 text-left sm:text-center bg-slate-950/40 rounded-2xl p-5 sm:p-7 border border-white/10">
-        
+    <footer class="app-footer">
+        Hecho con mucho cariño para celebrar el cumpleaños de Diana • Siempre hacia arriba 🏔️☀️
+    </footer>
+
+    <!-- Notificación flotante no intrusiva -->
+    <div id="toast-notification" class="toast" role="status" aria-live="polite">
+        <span id="toast-icon">✨</span>
+        <span id="toast-message">Mensaje</span>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            /* ======================================================================
+               1. DATOS DE LA RUTA (4 ETAPAS) Y MOCHILA DE FORTALEZAS (5 OBJETOS)
+               ====================================================================== */
+            const MILESTONES = [
+                {
+                    id: 0,
+                    altitude: "1.550 m",
+                    stageName: "Primer Hito",
+                    title: "1. Campamento Base: El Poder de tu Actitud",
+                    concept: "Mentalidad Luminosa",
+                    quote: "«No podemos elegir la inclinación de la montaña, pero siempre elegimos el entusiasmo con el que damos el primer paso.»",
+                    reflection: "La psicología positiva demuestra que una mirada apreciativa amplía nuestra capacidad para encontrar belleza y soluciones donde otros solo ven cansancio. Tu energía positiva es un regalo para todos los que caminamos contigo.",
+                    buttonLabel: "🪨 Colocar piedra en el Cairn",
+                    completedText: "Piedra colocada: Tu sonrisa marca el rumbo de esta expedición.",
+                    soundType: "stone",
+                    sky: {
+                        top: "#131c33",
+                        mid: "#313b5c",
+                        horizon: "#8c4a32",
+                        sunY: "74%",
+                        sunOpacity: "0.45",
+                        sunScale: "0.82",
+                        mtnFar: "#283552",
+                        mtnMid: "#192338",
+                        mtnNear: "#0b1c17"
+                    }
+                },
+                {
+                    id: 1,
+                    altitude: "2.100 m",
+                    stageName: "Mirador del Alba",
+                    title: "2. Mirador de la Gratitud: Saborear el Presente",
+                    concept: "Savoring & Gratitud",
+                    quote: "«Ganar altura nos recuerda lo inmenso que es el horizonte y lo valioso que es cada instante bien vivido.»",
+                    reflection: "En psicología positiva, el 'savoring' es el arte de detenerse a disfrutar conscientemente lo bueno del presente. Igual que en un mirador alpino al amanecer, hoy celebramos el regalo de tu vida y todo lo bueno que irradias.",
+                    buttonLabel: "✨ Encender baliza de gratitud",
+                    completedText: "Baliza encendida: Hoy brindamos por tu alegría y tu amistad.",
+                    soundType: "chime",
+                    sky: {
+                        top: "#222c52",
+                        mid: "#6b4c6e",
+                        horizon: "#d97742",
+                        sunY: "56%",
+                        sunOpacity: "0.78",
+                        sunScale: "0.96",
+                        mtnFar: "#3d466b",
+                        mtnMid: "#242e4a",
+                        mtnNear: "#102921"
+                    }
+                },
+                {
+                    id: 2,
+                    altitude: "2.600 m",
+                    stageName: "El Collado",
+                    title: "3. El Collado del Viento: Serenidad y Resiliencia",
+                    concept: "Calma y Fortaleza",
+                    quote: "«Respira hondo el aire limpio de las alturas: tienes dentro toda la fuerza para conquistar cualquier cumbre.»",
+                    reflection: "Hacer una pausa consciente en el collado permite oxigenar el cuerpo y agradecer el camino recorrido. Tu resiliencia tranquila y tu optimismo hacen que incluso los tramos empinados se transformen en aprendizaje.",
+                    buttonLabel: "🌬️ Respirar en el collado",
+                    completedText: "Respiración completada: ¡La cumbre está a unos pocos pasos!",
+                    soundType: "breeze",
+                    sky: {
+                        top: "#1e3a6e",
+                        mid: "#4f83b8",
+                        horizon: "#f2994a",
+                        sunY: "38%",
+                        sunOpacity: "0.94",
+                        sunScale: "1.10",
+                        mtnFar: "#4a6b91",
+                        mtnMid: "#2c4866",
+                        mtnNear: "#14382c"
+                    }
+                },
+                {
+                    id: 3,
+                    altitude: "3.000 m",
+                    stageName: "La Cima",
+                    title: "4. La Cima del Amanecer: ¡Tu Nueva Vuelta al Sol!",
+                    concept: "Plenitud y Celebración",
+                    quote: "«La cima no es el final del viaje, sino el balcón desde donde se divisan los mejores sueños por cumplir.»",
+                    reflection: "El sol brilla en lo más alto del cielo para celebrar tu cumpleaños. Es momento de festejar quién eres, todo lo que has logrado y los caminos luminosos que te esperan este año.",
+                    buttonLabel: "🏔️ Alcanzar la Cumbre",
+                    completedText: "¡Cumbre alcanzada! ¡Feliz cumpleaños, Diana!",
+                    soundType: "summit",
+                    sky: {
+                        top: "#1d4ed8",
+                        mid: "#3b82f6",
+                        horizon: "#fde047",
+                        sunY: "22%",
+                        sunOpacity: "1",
+                        sunScale: "1.24",
+                        mtnFar: "#547ca6",
+                        mtnMid: "#2e5878",
+                        mtnNear: "#154a38"
+                    }
+                }
+            ];
+
+            const BACKPACK_ITEMS = [
+                {
+                    id: "compass",
+                    icon: "🧭",
+                    name: "Brújula",
+                    title: "Brújula de Propósito",
+                    tag: "Autenticidad y Valores",
+                    desc: "En la montaña, la brújula siempre señala el norte incluso con niebla. En tu vida, tu bondad, tu alegría y tu autenticidad son ese norte magnético que guía cada decisión.",
+                    habit: "🌱 Micro-hábito: Ante cualquier decisión importante este año, pregúntate: «¿Qué opción hace sonreír más a mi versión más auténtica?»"
+                },
+                {
+                    id: "canteen",
+                    icon: "🫗",
+                    name: "Cantimplora",
+                    title: "Cantimplora de Calma",
+                    tag: "Autocuidado Vital",
+                    desc: "Ningún montañero llega lejos sin hidratarse a tiempo. Cuidar tu descanso, regalarte pausas y hablarte con amabilidad mantiene tu energía siempre fresca.",
+                    habit: "💧 Micro-hábito: Reserva cada semana un rato innegociable solo para ti, para recargar tu cantimplora emocional."
+                },
+                {
+                    id: "map",
+                    icon: "🗺️",
+                    name: "Mapa",
+                    title: "Mapa de Gratitud",
+                    tag: "Mirada Apreciativa",
+                    desc: "Un mapa no solo muestra caminos; invita a descubrir maravillas. Tu curiosidad y tu capacidad de agradecer las pequeñas cosas convierten cada día en una ruta especial.",
+                    habit: "🗺️ Micro-hábito: Antes de dormir, anota o recuerda tres momentos bonitos que te haya regalado el día."
+                },
+                {
+                    id: "carabiner",
+                    icon: "🔗",
+                    name: "Mosquetón",
+                    title: "Mosquetón de Resiliencia",
+                    tag: "Vínculos y Cordada",
+                    desc: "En alta montaña, la cordada multiplica la seguridad y la alegría. Qué suerte tenemos quienes formamos parte de tu equipo; contigo cualquier ruta es mejor.",
+                    habit: "💛 Micro-hábito: Recuerda que nunca caminas sola: siempre tienes cerca personas que te quieren y te celebran."
+                },
+                {
+                    id: "boots",
+                    icon: "🥾",
+                    name: "Botas",
+                    title: "Botas de Optimismo",
+                    tag: "Paso Firme y Alegría",
+                    desc: "Unas buenas botas te conectan con la tierra y dan firmeza en cualquier terreno. Representan tu fuerza serena y tu sonrisa imparable paso a paso.",
+                    habit: "🥾 Micro-hábito: Celebra cada pequeño avance de tu año, por discreto que parezca; cada paso cuenta."
+                }
+            ];
+
+            /* ======================================================================
+               2. ESTADO DE LA APLICACIÓN
+               ====================================================================== */
+            const state = {
+                unlockedIndex: 0,
+                completedIds: new Set(),
+                exploredGearIds: new Set(),
+                selectedGearId: null,
+                audioEnabled: false,
+                audioCtx: null,
+                masterGain: null,
+                windSource: null,
+                padOscs: []
+            };
+
+            /* ======================================================================
+               3. MOTOR DE AUDIO WEB AUDIO API (100% SEGURO Y COMPATIBLE MÓVIL/GITHUB)
+               ====================================================================== */
+            async function enableAudio() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) {
+                        updateAudioButtonUI(false);
+                        return false;
+                    }
+
+                    if (!state.audioCtx) {
+                        const ctx = new AudioCtx();
+                        const masterGain = ctx.createGain();
+                        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+                        masterGain.connect(ctx.destination);
+
+                        // Crear ruido filtrado suave tipo brisa de alta montaña
+                        const bufferSize = ctx.sampleRate * 3;
+                        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                        const data = noiseBuffer.getChannelData(0);
+                        let lastOut = 0.0;
+                        for (let i = 0; i < bufferSize; i++) {
+                            const white = Math.random() * 2 - 1;
+                            data[i] = (lastOut + (0.02 * white)) / 1.02;
+                            lastOut = data[i];
+                            data[i] *= 0.9;
+                        }
+
+                        const windSource = ctx.createBufferSource();
+                        windSource.buffer = noiseBuffer;
+                        windSource.loop = true;
+
+                        const filter = ctx.createBiquadFilter();
+                        filter.type = "bandpass";
+                        filter.frequency.value = 320;
+                        filter.Q.value = 1.6;
+
+                        const windGain = ctx.createGain();
+                        windGain.gain.value = 0.35;
+
+                        windSource.connect(filter);
+                        filter.connect(windGain);
+                        windGain.connect(masterGain);
+                        windSource.start();
+
+                        // Acorde cálido de amanecer (Pad armónico suave)
+                        const frequencies = [174.61, 220.00, 261.63, 329.63]; // Fmaj7
+                        const padOscs = frequencies.map((freq, idx) => {
+                            const osc = ctx.createOscillator();
+                            const oscGain = ctx.createGain();
+                            osc.type = idx % 2 === 0 ? "sine" : "triangle";
+                            osc.frequency.value = freq;
+                            oscGain.gain.value = 0.032 / (idx * 0.25 + 1);
+                            osc.connect(oscGain);
+                            oscGain.connect(masterGain);
+                            osc.start();
+                            return osc;
+                        });
+
+                        state.audioCtx = ctx;
+                        state.masterGain = masterGain;
+                        state.windSource = windSource;
+                        state.padOscs = padOscs;
+                    }
+
+                    if (state.audioCtx.state === "suspended") {
+                        await state.audioCtx.resume();
+                    }
+
+                    const now = state.audioCtx.currentTime;
+                    state.masterGain.gain.cancelScheduledValues(now);
+                    state.masterGain.gain.setTargetAtTime(0.22, now, 0.35);
+
+                    state.audioEnabled = true;
+                    updateAudioButtonUI(true);
+                    return true;
+                } catch (err) {
+                    console.warn("Web Audio API no disponible o bloqueada:", err);
+                    state.audioEnabled = false;
+                    updateAudioButtonUI(false);
+                    return false;
+                }
+            }
+
+            async function disableAudio() {
+                try {
+                    if (state.audioCtx && state.masterGain) {
+                        const now = state.audioCtx.currentTime;
+                        state.masterGain.gain.cancelScheduledValues(now);
+                        state.masterGain.gain.setTargetAtTime(0.0001, now, 0.2);
+                    }
+                } catch (err) {
+                    console.warn("Error al pausar audio:", err);
+                }
+                state.audioEnabled = false;
+                updateAudioButtonUI(false);
+            }
+
+            async function toggleAudio() {
+                if (state.audioEnabled) {
+                    await disableAudio();
+                    showToast("Brisa Alpina silenciada", "🔇");
+                } else {
+                    const ok = await enableAudio();
+                    if (ok) {
+                        playEffectSound("chime");
+                        showToast("Brisa Alpina activada", "🎶");
+                    } else {
+                        showToast("Tu navegador bloqueó el audio automático", "ℹ️");
+                    }
+                }
+            }
+
+            function updateAudioButtonUI(isOn) {
+                const btn = document.getElementById("audio-toggle-btn");
+                const label = document.getElementById("audio-label");
+                if (!btn || !label) return;
+
+                if (isOn) {
+                    btn.classList.add("is-active");
+                    btn.setAttribute("aria-pressed", "true");
+                    label.textContent = "Brisa Alpina: ON";
+                } else {
+                    btn.classList.remove("is-active");
+                    btn.setAttribute("aria-pressed", "false");
+                    label.textContent = "Brisa Alpina: OFF";
+                }
+            }
+
+            // Efectos de sonido sintetizados al interactuar (solo si audioEnabled === true)
+            function playEffectSound(type) {
+                if (!state.audioEnabled || !state.audioCtx) return;
+                try {
+                    const ctx = state.audioCtx;
+                    if (ctx.state === "suspended") {
+                        ctx.resume().catch(() => {});
+                    }
+                    const now = ctx.currentTime;
+
+                    if (type === "stone") {
+                        // Sonido suave de piedra apilada en el cairn
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = "triangle";
+                        osc.frequency.setValueAtTime(190, now);
+                        osc.frequency.exponentialRampToValueAtTime(75, now + 0.16);
+                        gain.gain.setValueAtTime(0.18, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.2);
+                    } else if (type === "breeze") {
+                        // Suspiro armónico ascendente
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(392, now);
+                        osc.frequency.exponentialRampToValueAtTime(587.33, now + 0.55);
+                        gain.gain.setValueAtTime(0.001, now);
+                        gain.gain.linearRampToValueAtTime(0.12, now + 0.2);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.75);
+                    } else if (type === "summit") {
+                        // Acorde festivo arpegiado en la cima
+                        const notes = [523.25, 659.25, 783.99, 1046.50];
+                        notes.forEach((freq, i) => {
+                            const osc = ctx.createOscillator();
+                            const gain = ctx.createGain();
+                            const start = now + i * 0.11;
+                            osc.type = "sine";
+                            osc.frequency.setValueAtTime(freq, start);
+                            gain.gain.setValueAtTime(0.11, start);
+                            gain.gain.exponentialRampToValueAtTime(0.001, start + 1.1);
+                            osc.connect(gain);
+                            gain.connect(ctx.destination);
+                            osc.start(start);
+                            osc.stop(start + 1.15);
+                        });
+                    } else {
+                        // Campanilla de cristal por defecto
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(659.25, now);
+                        osc.frequency.exponentialRampToValueAtTime(987.77, now + 0.28);
+                        gain.gain.setValueAtTime(0.1, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.9);
+                    }
+                } catch (err) {
+                    console.warn("Error reproduciendo efecto:", err);
+                }
+            }
+
+            /* ======================================================================
+               4. ACTUALIZACIÓN ATMOSFÉRICA, ESTRELLAS Y PARALLAX
+               ====================================================================== */
+            function initStars() {
+                const layer = document.getElementById("stars-layer");
+                if (!layer) return;
+                const count = window.innerWidth < 640 ? 40 : 75;
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < count; i++) {
+                    const star = document.createElement("div");
+                    star.className = "star";
+                    const size = (Math.random() * 2.4 + 1).toFixed(1);
+                    star.style.width = size + "px";
+                    star.style.height = size + "px";
+                    star.style.left = (Math.random() * 100).toFixed(2) + "%";
+                    star.style.top = (Math.random() * 60).toFixed(2) + "%";
+                    star.style.setProperty("--duration", (Math.random() * 3 + 2).toFixed(1) + "s");
+                    frag.appendChild(star);
+                }
+                layer.appendChild(frag);
+            }
+
+            function updateAtmosphere(sky, progressPct, altitudeText, stageLabelText) {
+                const root = document.documentElement;
+                root.style.setProperty("--sky-top", sky.top);
+                root.style.setProperty("--sky-mid", sky.mid);
+                root.style.setProperty("--sky-horizon", sky.horizon);
+                root.style.setProperty("--sun-y", sky.sunY);
+                root.style.setProperty("--sun-opacity", sky.sunOpacity);
+                root.style.setProperty("--sun-scale", sky.sunScale);
+                root.style.setProperty("--mountain-far", sky.mtnFar);
+                root.style.setProperty("--mountain-mid", sky.mtnMid);
+                root.style.setProperty("--mountain-near", sky.mtnNear);
+
+                const starsLayer = document.getElementById("stars-layer");
+                if (starsLayer) {
+                    starsLayer.style.opacity = Math.max(0, 1 - progressPct / 85).toFixed(2);
+                }
+
+                const altEl = document.getElementById("altitude-display");
+                const stageEl = document.getElementById("stage-label");
+                const barEl = document.getElementById("altitude-bar");
+                if (altEl) altEl.textContent = altitudeText;
+                if (stageEl) stageEl.textContent = "• " + stageLabelText;
+                if (barEl) barEl.style.width = progressPct + "%";
+            }
+
+            function initParallax() {
+                const far = document.getElementById("mtn-far");
+                const mid = document.getElementById("mtn-mid");
+                const near = document.getElementById("mtn-near");
+                if (!far || !mid || !near) return;
+
+                window.addEventListener("mousemove", (e) => {
+                    const xr = (e.clientX / window.innerWidth - 0.5) * 2;
+                    const yr = (e.clientY / window.innerHeight - 0.5) * 2;
+                    far.style.transform = `translate(${xr * -6}px, ${yr * -3}px)`;
+                    mid.style.transform = `translate(${xr * -14}px, ${yr * -6}px)`;
+                    near.style.transform = `translate(${xr * -22}px, ${yr * -9}px)`;
+                }, { passive: true });
+            }
+
+            /* ======================================================================
+               5. RENDERIZADO Y LÓGICA DE HITOS (SIN INLINE ONCLICK)
+               ====================================================================== */
+            function renderMilestones() {
+                const container = document.getElementById("milestones-container");
+                if (!container) return;
+                container.innerHTML = "";
+
+                MILESTONES.forEach((m, index) => {
+                    if (index > state.unlockedIndex) return;
+
+                    const isCompleted = state.completedIds.has(m.id);
+                    const article = document.createElement("article");
+                    article.id = "milestone-card-" + m.id;
+                    article.className = "glass-card milestone-card animate-reveal" + (isCompleted ? " is-completed" : "");
+
+                    const metaDiv = document.createElement("div");
+                    metaDiv.className = "milestone-meta";
+                    metaDiv.innerHTML = `
+                        <div class="meta-tags">
+                            <span class="tag-altitude">Etapa ${index + 1}/${MILESTONES.length} • ${m.altitude}</span>
+                            <span class="tag-concept">${m.concept}</span>
+                        </div>
+                        <span class="milestone-status">${isCompleted ? "✅ Completado" : "📍 Etapa actual"}</span>
+                    `;
+
+                    const titleEl = document.createElement("h3");
+                    titleEl.className = "milestone-title";
+                    titleEl.textContent = m.title;
+
+                    const quoteEl = document.createElement("blockquote");
+                    quoteEl.className = "milestone-quote";
+                    quoteEl.textContent = m.quote;
+
+                    const textEl = document.createElement("p");
+                    textEl.className = "milestone-text";
+                    textEl.textContent = m.reflection;
+
+                    article.appendChild(metaDiv);
+                    article.appendChild(titleEl);
+                    article.appendChild(quoteEl);
+                    article.appendChild(textEl);
+
+                    if (isCompleted) {
+                        const doneBox = document.createElement("div");
+                        doneBox.className = "completed-banner";
+                        doneBox.innerHTML = `<span style="font-size: 1.2rem;">🌟</span><span>${m.completedText}</span>`;
+                        article.appendChild(doneBox);
+                    } else {
+                        const actionBtn = document.createElement("button");
+                        actionBtn.type = "button";
+                        actionBtn.className = "btn-primary";
+                        actionBtn.textContent = m.buttonLabel;
+                        actionBtn.addEventListener("click", () => handleCompleteMilestone(m.id));
+                        article.appendChild(actionBtn);
+                    }
+
+                    container.appendChild(article);
+                });
+            }
+
+            function handleCompleteMilestone(id) {
+                if (state.completedIds.has(id)) return;
+
+                state.completedIds.add(id);
+                const milestone = MILESTONES[id];
+                playEffectSound(milestone.soundType);
+
+                const progressPct = Math.round(((id + 1) / MILESTONES.length) * 100);
+                updateAtmosphere(milestone.sky, progressPct, milestone.altitude, milestone.stageName);
+
+                if (id + 1 < MILESTONES.length) {
+                    state.unlockedIndex = id + 1;
+                    renderMilestones();
+                    showToast(`¡Subes hacia ${MILESTONES[id + 1].altitude}! El sol sigue saliendo ☀️`, "🏔️");
+
+                    setTimeout(() => {
+                        const nextCard = document.getElementById("milestone-card-" + (id + 1));
+                        if (nextCard) {
+                            nextCard.scrollIntoView({ behavior: "smooth", block: "center" });
+                        }
+                    }, 180);
+                } else {
+                    renderMilestones();
+                    const summitSection = document.getElementById("summit-celebration");
+                    if (summitSection) {
+                        summitSection.classList.remove("hidden");
+                        launchCelebrationParticles();
+                        showToast("¡Has llegado a la cima! ¡Feliz cumpleaños, Diana! 🎉", "🏔️");
+                        setTimeout(() => {
+                            summitSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }, 220);
+                    }
+                }
+            }
+
+            /* ======================================================================
+               6. MOCHILA DE FORTALEZAS (5 BOTONES TÁCTILES)
+               ====================================================================== */
+            function renderBackpack() {
+                const grid = document.getElementById("gear-grid");
+                const counter = document.getElementById("backpack-counter");
+                if (!grid) return;
+
+                grid.innerHTML = "";
+                if (counter) counter.textContent = String(state.exploredGearIds.size);
+
+                BACKPACK_ITEMS.forEach((item) => {
+                    const isExplored = state.exploredGearIds.has(item.id);
+                    const isSelected = state.selectedGearId === item.id;
+
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "gear-btn" +
+                        (isExplored ? " is-explored" : "") +
+                        (isSelected ? " is-selected" : "");
+
+                    btn.innerHTML = `
+                        <span class="gear-emoji">${item.icon}</span>
+                        <span class="gear-name">${item.name}</span>
+                        <span class="gear-sub">${isExplored ? "Descubierto ✓" : "Explorar"}</span>
+                    `;
+
+                    btn.addEventListener("click", () => {
+                        state.exploredGearIds.add(item.id);
+                        state.selectedGearId = item.id;
+
+                        const iconEl = document.getElementById("gear-viewer-icon");
+                        const titleEl = document.getElementById("gear-viewer-title");
+                        const tagEl = document.getElementById("gear-viewer-tag");
+                        const descEl = document.getElementById("gear-viewer-desc");
+                        const habitEl = document.getElementById("gear-viewer-practice");
+
+                        if (iconEl) iconEl.textContent = item.icon;
+                        if (titleEl) titleEl.textContent = item.title;
+                        if (tagEl) tagEl.textContent = item.tag;
+                        if (descEl) descEl.textContent = item.desc;
+                        if (habitEl) {
+                            habitEl.textContent = item.habit;
+                            habitEl.classList.remove("hidden");
+                        }
+
+                        playEffectSound("chime");
+                        renderBackpack();
+                    });
+
+                    grid.appendChild(btn);
+                });
+            }
+
+            /* ======================================================================
+               7. DESEOS AL VIENTO EN LA CIMA
+               ====================================================================== */
+            function initWishLauncher() {
+                const input = document.getElementById("wish-input");
+                const sendBtn = document.getElementById("send-wish-btn");
+                const log = document.getElementById("wishes-log");
+                if (!input || !sendBtn || !log) return;
+
+                function releaseWish() {
+                    const rawText = input.value.trim();
+                    if (!rawText) {
+                        showToast("Escribe primero tu deseo para lanzarlo al cielo ✨", "🌬️");
+                        input.focus();
+                        return;
+                    }
+
+                    // Burbuja flotante animada hacia el cielo
+                    const floater = document.createElement("div");
+                    floater.className = "floating-wish";
+                    const driftX = Math.round((Math.random() - 0.5) * 140);
+                    floater.style.setProperty("--drift-x", driftX + "px");
+
+                    const pill = document.createElement("div");
+                    pill.className = "floating-wish-pill";
+                    pill.textContent = "✨ " + rawText + " 🕊️";
+                    floater.appendChild(pill);
+                    document.body.appendChild(floater);
+
+                    // Guardar en la lista visible de deseos lanzados
+                    const chip = document.createElement("span");
+                    chip.className = "wish-chip";
+                    chip.textContent = "🌟 " + rawText;
+                    log.appendChild(chip);
+
+                    input.value = "";
+                    playEffectSound("summit");
+                    showToast("Tu deseo ya vuela sobre las cumbres 🌬️✨", "🌟");
+
+                    setTimeout(() => {
+                        if (floater.parentNode) {
+                            floater.parentNode.removeChild(floater);
+                        }
+                    }, 6100);
+                }
+
+                sendBtn.addEventListener("click", releaseWish);
+                input.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") {
+                        e.preventDefault();
+                        releaseWish();
+                    }
+                });
+            }
+
+            /* ======================================================================
+               8. MOTOR DE PARTÍCULAS EN CANVAS (CELEBRACIÓN EN LA CIMA)
+               ====================================================================== */
+            let particles = [];
+            let rafId = null;
+
+            function launchCelebrationParticles() {
+                const canvas = document.getElementById("celebration-canvas");
+                if (!canvas) return;
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const colors = ["#fbbf24", "#fde68a", "#f59e0b", "#34d399", "#ffffff", "#fb923c"];
+                const count = window.innerWidth < 640 ? 90 : 155;
+
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * -canvas.height * 0.5 - 20,
+                        size: Math.random() * 7 + 4,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        speedY: Math.random() * 2.5 + 1.5,
+                        speedX: (Math.random() - 0.5) * 2.2,
+                        rotation: Math.random() * 360,
+                        rotSpeed: (Math.random() - 0.5) * 6,
+                        isRect: Math.random() > 0.35,
+                        opacity: 1
+                    });
+                }
+
+                if (!rafId) {
+                    stepParticles();
+                }
+            }
+
+            function stepParticles() {
+                const canvas = document.getElementById("celebration-canvas");
+                if (!canvas) return;
+                const ctx = canvas.getContext("2d");
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach((p) => {
+                    p.y += p.speedY;
+                    p.x += p.speedX + Math.sin(p.y * 0.02) * 0.6;
+                    p.rotation += p.rotSpeed;
+
+                    if (p.y > canvas.height * 0.85) {
+                        p.opacity -= 0.015;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.opacity);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+
+                    if (p.isRect) {
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                });
+
+                particles = particles.filter((p) => p.opacity > 0 && p.y < canvas.height + 30);
+
+                if (particles.length > 0) {
+                    rafId = requestAnimationFrame(stepParticles);
+                } else {
+                    rafId = null;
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            /* ======================================================================
+               9. UTILIDAD DE NOTIFICACIÓN TOAST E INICIALIZACIÓN DOM
+               ====================================================================== */
+            let toastTimer = null;
+            function showToast(msg, icon) {
+                const toast = document.getElementById("toast-notification");
+                const msgEl = document.getElementById("toast-message");
+                const iconEl = document.getElementById("toast-icon");
+                if (!toast || !msgEl || !iconEl) return;
+
+                msgEl.textContent = msg;
+                iconEl.textContent = icon || "✨";
+                toast.classList.add("is-visible");
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove("is-visible");
+                }, 3200);
+            }
+
+            function initApp() {
+                initStars();
+                initParallax();
+                renderBackpack();
+                initWishLauncher();
+
+                // Botón superior de audio
+                const audioBtn = document.getElementById("audio-toggle-btn");
+                if (audioBtn) {
+                    audioBtn.addEventListener("click", () => {
+                        toggleAudio();
+                    });
+                }
+
+                // Botón principal "Iniciar la ruta"
+                const startBtn = document.getElementById("start-journey-btn");
+                if (startBtn) {
+                    startBtn.addEventListener("click", async () => {
+                        // Activar audio dentro del gesto de clic del usuario
+                        await enableAudio();
+                        playEffectSound("chime");
+
+                        const welcome = document.getElementById("welcome-screen");
+                        const expedition = document.getElementById("expedition-content");
+                        if (welcome) welcome.classList.add("hidden");
+                        if (expedition) expedition.classList.remove("hidden");
+
+                        // Actualizar atmósfera inicial de salida
+                        updateAtmosphere(
+                            {
+                                top: "#0f172a",
+                                mid: "#222f4d",
+                                horizon: "#5c3a2e",
+                                sunY: "81%",
+                                sunOpacity: "0.30",
+                                sunScale: "0.75",
+                                mtnFar: "#222e47",
+                                mtnMid: "#141d30",
+                                mtnNear: "#081713"
+                            },
+                            18,
+                            "1.300 m",
+                            "Inicio de Ruta"
+                        );
+
+                        renderMilestones();
+                        showToast("¡Ruta iniciada! Completa cada etapa para ver amanecer ☀️", "🥾");
+
+                        if (expedition) {
+                            expedition.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }
+                    });
+                }
+
+                // Botón "Celebrar en la cima"
+                const celebrateBtn = document.getElementById("celebrate-summit-btn");
+                if (celebrateBtn) {
+                    celebrateBtn.addEventListener("click", () => {
+                        launchCelebrationParticles();
+                        playEffectSound("summit");
+                        showToast("¡Celebrando en lo más alto! 🎉✨", "🏔️");
+                    });
+                }
+
+                // Redimensionado seguro del canvas
+                window.addEventListener("resize", () => {
+                    const canvas = document.getElementById("celebration-canvas");
+                    if (canvas) {
+                        canvas.width = window.innerWidth;
+                        canvas.height = window.innerHeight;
+                    }
+                });
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
